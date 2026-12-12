@@ -29,7 +29,9 @@ pnpm build    # production build
 pnpm deploy   # build and deploy with `void deploy --platform cloudflare`
 ```
 
-Workers Builds deploys every push to `refactor` with the same `void deploy` command. Do not run
+Workers Builds runs `pnpm check && pnpm build` on every push to `refactor` and then deploys with the same
+`void deploy` command, so a failing check stops the deploy. GitHub Actions (`commit-ci.yml`) runs on pull requests
+only. Do not run
 `pnpm deploy` for a pushed commit: two concurrent deploys supersede each other and the build fails.
 
 ## Worker Size

@@ -1,8 +1,7 @@
 name: Commit-CI
 
 on:
-  push:
-    branches: [refactor]
+  pull_request:
 
 jobs:
   check:
