@@ -139,7 +139,7 @@ My Series brings together the small tools and personal sites I use every day: qu
 
 - [my-profile](https://kawa.ee) is the personal site you are reading, with my background, experience, and contact details.
 - [my-memos](https://memos.kawa.ee) captures everyday notes and passing ideas, with AI to help work through them.
-- [my-knowledge](https://knowledge.kawa.ee) is for longer articles and collected knowledge, written and published in Markdown.
+- [my-blog](https://blog.kawa.ee) is for longer articles and collected knowledge, written and published in Markdown.
 - [my-moment](https://moment.kawa.ee) collects photos, travel memories, favorite media, purchases, and wishlists.
 - [my-design](https://github.com/Pleasurecruise/my-design) is my personal design studio for colors, typography, components, and interaction guidelines, alongside Qiye / Vesper’s character profile and artwork.
 - [my-workspace](https://github.com/Pleasurecruise/my-workspace), also called Vesper, is a local-first desktop workspace for notes, articles, photos, planning, and everyday tools.

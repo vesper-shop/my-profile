@@ -139,7 +139,7 @@ Claude Pro · Twitter Plus · QQ Music 绿钻
 
 - [my-profile](https://kawa.ee) 是你正在看的个人主页，放着我的介绍、经历和联系方式。
 - [my-memos](https://memos.kawa.ee) 用来随手记下想法和日常笔记，也可以和 AI 一起整理记录。
-- [my-knowledge](https://knowledge.kawa.ee) 留给更完整的文章与知识整理，以 Markdown 保存和发布内容。
+- [my-blog](https://blog.kawa.ee) 留给更完整的文章与知识整理，以 Markdown 保存和发布内容。
 - [my-moment](https://moment.kawa.ee) 收集照片、旅行足迹、喜欢的作品，以及买过和想买的东西。
 - [my-design](https://github.com/Pleasurecruise/my-design) 是我的个人设计工作室，整理配色、字体、组件与交互规范，也展示柒夜 / Vesper 的角色设定和作品。
 - [my-workspace](https://github.com/Pleasurecruise/my-workspace) 是名为 Vesper 的本地优先桌面工作台，把笔记、文章、照片、日程和日常工具放到一起。
