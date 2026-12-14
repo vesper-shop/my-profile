@@ -91,7 +91,7 @@ Worker in production.
 
 ## Authentication
 
-The site has no sign-in. Every Vesper app and site signs in with Vesper (noted-this.date).
+The site has no sign-in. The other apps and sites sign in with my-auth (auth.yiming1234.cn).
 
 ## Environment and deployment
 
