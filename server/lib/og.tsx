@@ -2,7 +2,7 @@ import { ImageResponse } from "@cloudflare/pages-plugin-vercel-og/api";
 
 const SITE_TITLE = "Pleasure1234";
 const SITE_DESCRIPTION = "Full-stack Developer · Any shortcomings are kindly overlooked. 🙏";
-const SITE_URL = "you-find.me";
+const SITE_URL = "kawa.ee";
 const AVATAR_URL = "https://avatars.githubusercontent.com/u/144885467?v=4";
 const W = 1200;
 const H = 630;

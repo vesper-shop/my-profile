@@ -12,7 +12,7 @@ import { PROFILE } from "@/data/profile";
 import { useLocale, T } from "@/lib/i18n";
 import * as homeStrings from "@/data/i18n/home";
 
-const SITE_URL = "https://you-find.me";
+const SITE_URL = "https://kawa.ee";
 const SITE_TITLE = "Pleasure1234";
 
 export const Route = createFileRoute("/")({

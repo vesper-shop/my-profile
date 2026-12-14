@@ -14,11 +14,10 @@ variables or secrets.
 
 ## Domains
 
-`void.config.ts` binds `you-find.me`, `www.you-find.me`, `yiming1234.cn`, and `www.yiming1234.cn`
+`void.config.ts` binds `kawa.ee`, `www.kawa.ee`, `yiming1234.cn`, and `www.yiming1234.cn`
 to the Worker as custom domains. Cloudflare Single Redirects, configured on each zone rather than in
-this repository, run before the Worker:
-
-- `www.you-find.me` and `www.yiming1234.cn` redirect (301) to their apex domains.
+this repository, run before the Worker and send `www.kawa.ee` and `www.yiming1234.cn` (301) to their
+apex domains.
 
 ## Commands
 

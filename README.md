@@ -1,12 +1,12 @@
 <div align="center">
-  <h1>you-find.me</h1>
+  <h1>kawa.ee</h1>
   <p>A personal site, and the one sign-in for everything else.</p>
-  <p><a href="https://you-find.me">you-find.me</a></p>
+  <p><a href="https://kawa.ee">kawa.ee</a></p>
 </div>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshot-dark.jpg">
-  <img src="docs/assets/screenshot-light.jpg" alt="The you-find.me home page with an introduction, friends and contacts">
+  <img src="docs/assets/screenshot-light.jpg" alt="The kawa.ee home page with an introduction, friends and contacts">
 </picture>
 
 ## Features

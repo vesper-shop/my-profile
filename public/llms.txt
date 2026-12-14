@@ -4,10 +4,10 @@
 
 ## Links
 
-- [Website](https://you-find.me/)
-- [LLMS Full](https://you-find.me/llms-full.txt)
-- [Social](https://you-find.me/social)
-- [Story](https://you-find.me/story)
+- [Website](https://kawa.ee/)
+- [LLMS Full](https://kawa.ee/llms-full.txt)
+- [Social](https://kawa.ee/social)
+- [Story](https://kawa.ee/story)
 - [GitHub](https://github.com/Pleasurecruise)
 - [LinkedIn](https://www.linkedin.com/in/pleasure1234)
 - [X](https://x.com/yiming9876)
@@ -36,9 +36,9 @@ Pleasure1234 is the personal site of Yiming Wang, a computer science student at 
 
 ## Key Pages
 
-- [Home](https://you-find.me/)
-- [Social links and follow policy](https://you-find.me/social)
-- [Personal story](https://you-find.me/story)
+- [Home](https://kawa.ee/)
+- [Social links and follow policy](https://kawa.ee/social)
+- [Personal story](https://kawa.ee/story)
 
 ## Author
 

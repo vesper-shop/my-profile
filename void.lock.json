@@ -10,11 +10,11 @@
     "preview_urls": false,
     "routes": [
       {
-        "pattern": "you-find.me",
+        "pattern": "kawa.ee",
         "custom_domain": true
       },
       {
-        "pattern": "www.you-find.me",
+        "pattern": "www.kawa.ee",
         "custom_domain": true
       },
       {
@@ -52,11 +52,11 @@
     "preview_urls": false,
     "routes": [
       {
-        "pattern": "you-find.me",
+        "pattern": "kawa.ee",
         "custom_domain": true
       },
       {
-        "pattern": "www.you-find.me",
+        "pattern": "www.kawa.ee",
         "custom_domain": true
       },
       {
@@ -84,5 +84,5 @@
       }
     }
   },
-  "text": "{\n  \"name\": \"my-profile\",\n  \"account_id\": \"fb71c4eceaf623ae1b19b8b37d7a38cf\",\n  \"compatibility_date\": \"2026-08-01\",\n  \"compatibility_flags\": [\n    \"nodejs_compat\"\n  ],\n  \"upload_source_maps\": true,\n  \"workers_dev\": false,\n  \"preview_urls\": false,\n  \"routes\": [\n    {\n      \"pattern\": \"you-find.me\",\n      \"custom_domain\": true\n    },\n    {\n      \"pattern\": \"www.you-find.me\",\n      \"custom_domain\": true\n    },\n    {\n      \"pattern\": \"yiming1234.cn\",\n      \"custom_domain\": true\n    },\n    {\n      \"pattern\": \"www.yiming1234.cn\",\n      \"custom_domain\": true\n    }\n  ],\n  \"placement\": {\n    \"mode\": \"smart\"\n  },\n  \"observability\": {\n    \"logs\": {\n      \"enabled\": true,\n      \"invocation_logs\": true\n    },\n    \"traces\": {\n      \"enabled\": true\n    },\n    \"issues\": {\n      \"enabled\": true\n    }\n  }\n}\n"
+  "text": "{\n  \"name\": \"my-profile\",\n  \"account_id\": \"fb71c4eceaf623ae1b19b8b37d7a38cf\",\n  \"compatibility_date\": \"2026-08-01\",\n  \"compatibility_flags\": [\n    \"nodejs_compat\"\n  ],\n  \"upload_source_maps\": true,\n  \"workers_dev\": false,\n  \"preview_urls\": false,\n  \"routes\": [\n    {\n      \"pattern\": \"kawa.ee\",\n      \"custom_domain\": true\n    },\n    {\n      \"pattern\": \"www.kawa.ee\",\n      \"custom_domain\": true\n    },\n    {\n      \"pattern\": \"yiming1234.cn\",\n      \"custom_domain\": true\n    },\n    {\n      \"pattern\": \"www.yiming1234.cn\",\n      \"custom_domain\": true\n    }\n  ],\n  \"placement\": {\n    \"mode\": \"smart\"\n  },\n  \"observability\": {\n    \"logs\": {\n      \"enabled\": true,\n      \"invocation_logs\": true\n    },\n    \"traces\": {\n      \"enabled\": true\n    },\n    \"issues\": {\n      \"enabled\": true\n    }\n  }\n}\n"
 }

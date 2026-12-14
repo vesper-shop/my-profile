@@ -137,10 +137,10 @@ Claude Pro · Twitter Plus · QQ Music VIP
 
 My シリーズには、日々使う小さなツールや個人サイトを集めています。思いつきのメモ、まとまった文章、残しておきたい日常の一瞬、そしてそれらをつなぐデスクトップの作業空間。自分で使いながら、少しずつ育てています。
 
-- [my-profile](https://you-find.me) は今読んでいる個人サイト。自己紹介、経歴、連絡先をまとめています。
-- [my-memos](https://memos.you-find.me) は日々のメモや思いつきを残す場所。AI と一緒に記録を整理することもできます。
-- [my-knowledge](https://knowledge.you-find.me) は長めの記事や知識をまとめる場所。Markdown で書いて公開しています。
-- [my-moment](https://moment.you-find.me) には写真、旅の足跡、好きな作品、買ったものや欲しいものを集めています。
+- [my-profile](https://kawa.ee) は今読んでいる個人サイト。自己紹介、経歴、連絡先をまとめています。
+- [my-memos](https://memos.kawa.ee) は日々のメモや思いつきを残す場所。AI と一緒に記録を整理することもできます。
+- [my-knowledge](https://knowledge.kawa.ee) は長めの記事や知識をまとめる場所。Markdown で書いて公開しています。
+- [my-moment](https://moment.kawa.ee) には写真、旅の足跡、好きな作品、買ったものや欲しいものを集めています。
 - [my-design](https://github.com/Pleasurecruise/my-design) は配色、書体、コンポーネント、インタラクションの指針をまとめた個人デザインスタジオ。柒夜 / Vesper のキャラクター設定や作品も展示しています。
 - [my-workspace](https://github.com/Pleasurecruise/my-workspace) は Vesper という名前のローカルファーストなデスクトップアプリ。メモ、記事、写真、予定、日常のツールを一つにまとめています。
 

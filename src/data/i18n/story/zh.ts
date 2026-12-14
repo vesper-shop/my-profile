@@ -137,10 +137,10 @@ Claude Pro · Twitter Plus · QQ Music 绿钻
 
 我把自己日常使用的小工具和个人站点放在 My 系列里：从随手记录、写长文、收藏生活片段，到把这些事情串起来的桌面工作台。它们也记录着我一边使用、一边改进的过程。
 
-- [my-profile](https://you-find.me) 是你正在看的个人主页，放着我的介绍、经历和联系方式。
-- [my-memos](https://memos.you-find.me) 用来随手记下想法和日常笔记，也可以和 AI 一起整理记录。
-- [my-knowledge](https://knowledge.you-find.me) 留给更完整的文章与知识整理，以 Markdown 保存和发布内容。
-- [my-moment](https://moment.you-find.me) 收集照片、旅行足迹、喜欢的作品，以及买过和想买的东西。
+- [my-profile](https://kawa.ee) 是你正在看的个人主页，放着我的介绍、经历和联系方式。
+- [my-memos](https://memos.kawa.ee) 用来随手记下想法和日常笔记，也可以和 AI 一起整理记录。
+- [my-knowledge](https://knowledge.kawa.ee) 留给更完整的文章与知识整理，以 Markdown 保存和发布内容。
+- [my-moment](https://moment.kawa.ee) 收集照片、旅行足迹、喜欢的作品，以及买过和想买的东西。
 - [my-design](https://github.com/Pleasurecruise/my-design) 是我的个人设计工作室，整理配色、字体、组件与交互规范，也展示柒夜 / Vesper 的角色设定和作品。
 - [my-workspace](https://github.com/Pleasurecruise/my-workspace) 是名为 Vesper 的本地优先桌面工作台，把笔记、文章、照片、日程和日常工具放到一起。
 

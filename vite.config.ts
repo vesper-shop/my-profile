@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { TanStackRouterVite } from "@tanstack/router-plugin/vite";
 import { voidPlugin } from "void";
 
-const SITE = "https://you-find.me";
+const SITE = "https://kawa.ee";
 const PRIVATE_ROUTES = new Set(["/login", "/error", "/oauth/consent"]);
 const ROUTE_TITLES: Record<string, string> = {
   "/social": "Social",
@@ -59,11 +59,11 @@ export default defineConfig(({ command }) => ({
               ? hidden
               : shell
                   .replace(
-                    '<link rel="canonical" href="https://you-find.me/" />',
+                    '<link rel="canonical" href="https://kawa.ee/" />',
                     `<link rel="canonical" href="${SITE}${path}" />`,
                   )
                   .replace(
-                    '<meta property="og:url" content="https://you-find.me/" />',
+                    '<meta property="og:url" content="https://kawa.ee/" />',
                     `<meta property="og:url" content="${SITE}${path}" />`,
                   )
                   .replace("<title>Pleasure1234</title>", `<title>${title} · Pleasure1234</title>`),
