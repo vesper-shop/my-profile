@@ -41,7 +41,6 @@ keeps the previous deployment active.
 
 ## Operational Notes
 
-- Production builds use the isolated `.void/build-env`; `.env` is not bundled.
-- Static assets, the SPA shell, sitemap, and LLM profile files are served directly by Cloudflare
-  Assets. Worker-first routing is limited to `/api/*` and Void's internal routes.
-- `nodejs_compat` is enabled in `void.config.ts` for Worker dependencies that require Node compatibility.
+- The SPA shell, route shells, sitemap, LLM profile files, and images are all served directly by
+  Cloudflare Assets; the site has no server routes.
+- `nodejs_compat` stays enabled in `void.config.ts` for Void's own Worker runtime.

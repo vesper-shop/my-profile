@@ -13,10 +13,9 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "jsx": "react-jsx",
-    "types": ["void/env", "node"],
+    "types": ["node"],
     "paths": {
       "@/*": ["./src/*"],
-      "@server/*": ["./server/*"],
       "void/routes": ["./.void/routes.d.ts"]
     }
   },

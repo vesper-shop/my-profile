@@ -1,6 +1,6 @@
 <div align="center">
   <h1>kawa.ee</h1>
-  <p>A personal site, and the one sign-in for everything else.</p>
+  <p>A personal site.</p>
   <p><a href="https://kawa.ee">kawa.ee</a></p>
 </div>
 
@@ -21,7 +21,7 @@ pnpm install
 pnpm dev
 ```
 
-React and Hono on Cloudflare Workers with Void ·
+A static React SPA on Cloudflare Workers with Void ·
 [Architecture](docs/ARCHITECTURE.md) · [Deployment](docs/DEPLOYMENT.md)
 
-AGPL-3.0, with code derived from [Taki](https://github.com/canmi21/taki) · Part of [Vesper](https://github.com/vesper-shop)
+Part of [Vesper](https://github.com/vesper-shop)

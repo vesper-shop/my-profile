@@ -7,9 +7,6 @@ This repository is a pnpm workspace with one deployable application and one loca
 | Path          | Role                                                               |
 | ------------- | ------------------------------------------------------------------ |
 | `src/`        | React SPA, TanStack Router pages, browser state, and app UI        |
-| `routes/`     | Void/Hono Worker route handlers                                    |
-| `server/`     | Worker-only domain and infrastructure code                         |
-| `types/`      | Contracts used by both browser and Worker code                     |
 | `packages/ui` | Reusable UI, footer, and terminal                                  |
 | `docs/`       | Maintainer-facing architecture, deployment, design, and style docs |
 
@@ -17,13 +14,10 @@ This repository is a pnpm workspace with one deployable application and one loca
 
 ```text
 Browser
-  -> Cloudflare static assets (SPA shell, pages, sitemap, LLM profile files)
-  -> /api/presence    visitor presence count
-  -> /api/og/home     Open Graph image
+  -> Cloudflare static assets (SPA shell, route shells, sitemap, LLM profile files, images)
 ```
 
-Production asset requests bypass Worker execution; only `/api/*` and Void's internal routes run
-Worker code before asset resolution.
+The site has no server routes; every page is the SPA shell plus client-side routing.
 
 ## Generated Files
 

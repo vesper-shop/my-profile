@@ -5,17 +5,15 @@ keep unrelated refactors out of feature changes.
 
 ## Runtime Boundaries
 
-- Browser-only code belongs in `src/`.
-- Worker-only code belongs in `server/` or `routes/`.
-- `types/` is reserved for contracts consumed by both browser and Worker code. Do not place a local
-  component type, route-only schema, or server-only model there.
+- Browser code belongs in `src/`; reusable UI belongs in `packages/ui/`.
+- Worker code, if ever added, belongs in `routes/` and `server/`.
 - Reusable platform-neutral packages must not import application frameworks or bindings.
 
 ## Helpers and Abstractions
 
 Create a helper only when it:
 
-- isolates an external boundary such as an HTTP provider, auth, or D1
+- isolates an external boundary such as an HTTP provider or a Worker binding
 - gives a real domain operation a useful name
 - removes repeated logic in multiple call sites
 - makes required cleanup or error translation consistent
@@ -60,4 +58,3 @@ Keep feature-owned logic close to its route or component.
 - Does each `catch` recover, translate, or clean up something specific?
 - Is untrusted input validated exactly once?
 - Does the UI consume existing semantic tokens and real runtime state?
-- Does `pnpm build` stay within the Worker upload limit?

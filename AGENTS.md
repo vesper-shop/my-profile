@@ -5,7 +5,7 @@ current rules for architecture, runtime boundaries, fallbacks, helper functions,
 
 ## Project Overview
 
-Personal website built as a React SPA with a Void/Hono backend on Cloudflare Workers. It includes multilingual social and story pages and an interactive terminal.
+Personal website built as a static React SPA, packaged and deployed to Cloudflare Workers static assets with Void. It includes multilingual social and story pages and an interactive terminal.
 
 ## Package Manager
 
@@ -26,13 +26,12 @@ pnpm format    # Vite+ formatting
 
 ### Core stack
 
-- **Vite+ 1.5** — dev server, build, lint, format, and checks
-- **Void 1.6** — Hono integration, file-based server routes and Cloudflare packaging
+- **Vite+ 1.10** — dev server, build, lint, format, and checks
+- **Void 1.15** — Cloudflare packaging and deployment
 - **React 19** — client-side SPA
 - **TanStack Router** — file-based client routing; generates `src/routeTree.gen.ts`
 - **TypeScript 7**
 - **Tailwind CSS 4** — CSS-first configuration
-- **Hono** — Worker request handlers
 
 `vite.config.ts` installs `voidPlugin()`, the TanStack Router plugin, React, and Tailwind. Void uses the Cloudflare Vite runtime internally; there is no hand-written Worker entry point.
 
@@ -40,16 +39,11 @@ pnpm format    # Vite+ formatting
 
 ```text
 .
-├── routes/                 # Void file-based server routes
-│   └── api/                # JSON and image API handlers
 ├── public/                 # Static assets, sitemap, and machine-readable profile files
-├── server/lib/             # OG and presence helpers
 ├── src/                    # React SPA and TanStack Router pages
-├── types/                  # Shared application types (@shared/*)
 ├── packages/ui/            # Shared UI, footer, and terminal
-├── void.config.ts          # Void target, database, inference, Worker and Cloudflare bindings
-├── void.lock.json          # Void-recorded Cloudflare resource state
-└── .env                    # Local development values (gitignored)
+├── void.config.ts          # Void target, inference, Worker and Cloudflare settings
+└── void.lock.json          # Void-recorded Cloudflare resource state
 ```
 
 Generated files:
@@ -62,24 +56,10 @@ Do not edit generated files manually.
 
 ### Server routing
 
-Void derives the URL from the path under `routes/` and the HTTP method from named exports:
-
-```ts
-export const GET = defineHandler(...)
-export const POST = defineHandler(...)
-```
-
-Do not add `.get` or `.post` to route filenames. Catch-all segments use `[...name].ts`.
-
-Current routes:
-
-| URL             | Handler                  |
-| --------------- | ------------------------ |
-| `/api/og/home`  | `routes/api/og/home.ts`  |
-| `/api/presence` | `routes/api/presence.ts` |
-
-`/sitemap.xml`, `/llms.txt`, and `/llms-full.txt` are static files under `public/` and bypass the
-Worker in production.
+The site has no server routes. Every page, the sitemap, `/llms.txt`, `/llms-full.txt`, and the
+share image (`/profile/me.png`) are static files served by Cloudflare Assets. If a server route is
+ever needed, Void reads it from a root `routes/` directory: the path gives the URL, named exports
+(`GET`, `POST`) give the methods, and catch-all segments use `[...name].ts`.
 
 ### Frontend
 
@@ -97,10 +77,10 @@ The site has no sign-in. The other apps and sites sign in with my-auth (auth.yim
 
 The site needs no secrets or environment variables.
 
-- The `cloudflare` section of `void.config.ts` declares only resource bindings; Void rejects
-  schema-declared server keys in `vars`.
-- Application code reads environment values through `void/env` or `c.env`, never `process.env`.
-- The public Mapbox token is a client-side constant; it is not part of the environment schema.
+- There is no `env.ts` schema and no `.env`. The `cloudflare` section of `void.config.ts` holds
+  only Worker settings and domains.
+- If server code is ever added and needs a value, read it through `c.env`, never `process.env`.
+- The public Mapbox token is a client-side constant.
 
 ## Linting and formatting
 
@@ -114,9 +94,8 @@ Use `void` for intentionally ignored promises when required by the linter. Avoid
 
 ## Local Rules
 
-- Keep browser-only code in `src/`, Worker-only code in `server/` or `routes/`, and genuinely
-  cross-runtime contracts in `types/`.
-- Do not add a file to `types/` unless both browser and Worker code consume the contract.
+- Keep browser code in `src/` and reusable UI in `packages/ui/`. Worker code, if ever added,
+  belongs in `routes/` and `server/`.
 - Do not add broad or speculative fallbacks. A `catch` block must have explicit recovery,
   translation, or cleanup behavior.
 - Do not create one-line or one-call-site helper functions without a boundary or domain reason.
@@ -130,11 +109,9 @@ Use `void` for intentionally ignored promises when required by the linter. Avoid
 | `vite.config.ts`            | Vite+, Void, React, Tailwind, and TanStack Router configuration |
 | `void.config.ts`            | Void application, Worker, and Cloudflare binding configuration  |
 | `void.lock.json`            | Void-recorded Cloudflare resource state (committed)             |
-| `routes/`                   | Server route handlers                                           |
-| `server/lib/og.tsx`         | OG image generation                                             |
 | `src/routeTree.gen.ts`      | Generated client route tree                                     |
 | `packages/ui/src/terminal/` | Interactive terminal                                            |
 
 ## License
 
-[AGPL-v3](LICENSE). This project contains code derived from [Taki](https://github.com/canmi21/taki) (AGPL-v3).
+[AGPL-v3](LICENSE).

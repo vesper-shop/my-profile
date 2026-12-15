@@ -6,14 +6,12 @@ import { TanStackRouterVite } from "@tanstack/router-plugin/vite";
 import { voidPlugin } from "void";
 
 const SITE = "https://kawa.ee";
-const PRIVATE_ROUTES = new Set(["/login", "/error", "/oauth/consent"]);
 const ROUTE_TITLES: Record<string, string> = {
   "/social": "Social",
   "/story": "Story",
 };
 
-export default defineConfig(({ command }) => ({
-  envDir: command === "build" ? ".void/build-env" : ".",
+export default defineConfig({
   plugins: [
     voidPlugin(),
     TanStackRouterVite({
@@ -49,37 +47,28 @@ export default defineConfig(({ command }) => ({
           .map((member) => member.trim().slice(1, -1))) {
           if (path === "/") continue;
           const title = ROUTE_TITLES[path];
-          if (!PRIVATE_ROUTES.has(path) && title === undefined) {
-            throw new Error(`Missing route title for ${path}`);
-          }
+          if (title === undefined) throw new Error(`Missing route title for ${path}`);
           this.emitFile({
             type: "asset",
             fileName: `${path.slice(1)}.html`,
-            source: PRIVATE_ROUTES.has(path)
-              ? hidden
-              : shell
-                  .replace(
-                    '<link rel="canonical" href="https://kawa.ee/" />',
-                    `<link rel="canonical" href="${SITE}${path}" />`,
-                  )
-                  .replace(
-                    '<meta property="og:url" content="https://kawa.ee/" />',
-                    `<meta property="og:url" content="${SITE}${path}" />`,
-                  )
-                  .replace("<title>Pleasure1234</title>", `<title>${title} · Pleasure1234</title>`),
+            source: shell
+              .replace(
+                '<link rel="canonical" href="https://kawa.ee/" />',
+                `<link rel="canonical" href="${SITE}${path}" />`,
+              )
+              .replace(
+                '<meta property="og:url" content="https://kawa.ee/" />',
+                `<meta property="og:url" content="${SITE}${path}" />`,
+              )
+              .replace("<title>Pleasure1234</title>", `<title>${title} · Pleasure1234</title>`),
           });
         }
       },
     },
   ],
-  optimizeDeps: {
-    exclude: ["@cloudflare/pages-plugin-vercel-og", "@cloudflare/pages-plugin-vercel-og/api"],
-  },
   resolve: {
     alias: {
       "@": new URL("./src", import.meta.url).pathname,
-      "@shared": new URL("./types", import.meta.url).pathname,
-      "@server": new URL("./server", import.meta.url).pathname,
     },
   },
   lint: {
@@ -93,4 +82,4 @@ export default defineConfig(({ command }) => ({
     indent: "tab",
     ignorePatterns: ["dist/**", "src/routeTree.gen.ts"],
   },
-}));
+});

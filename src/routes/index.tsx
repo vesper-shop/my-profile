@@ -2,7 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ImagesBadge } from "@/components/aceternityui/images-badge";
 import { Tooltip } from "@/components/aceternityui/tooltip-card";
-import { HelloSignature, PresenceCount, SiteAge } from "@my-profile/ui";
+import { HelloSignature, SiteAge } from "@my-profile/ui";
 import { Icons } from "@/components/shared/icons";
 import BlurFade from "@/components/magicui/blur-fade";
 import { DiaTextReveal } from "@/components/magicui/dia-text-reveal";
@@ -30,19 +30,16 @@ export const Route = createFileRoute("/")({
         property: "og:description",
         content: "Full-stack Developer · Any shortcomings are kindly overlooked. 🙏",
       },
-      { property: "og:image", content: `${SITE_URL}/api/og/home` },
-      { property: "og:image:type", content: "image/png" },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: `${SITE_TITLE} — personal website` },
-      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: `${SITE_URL}/profile/me.png` },
+      { property: "og:image:alt", content: SITE_TITLE },
+      { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: SITE_TITLE },
       {
         name: "twitter:description",
         content: "Full-stack Developer · Any shortcomings are kindly overlooked. 🙏",
       },
-      { name: "twitter:image", content: `${SITE_URL}/api/og/home` },
-      { name: "twitter:image:alt", content: `${SITE_TITLE} — personal website` },
+      { name: "twitter:image", content: `${SITE_URL}/profile/me.png` },
+      { name: "twitter:image:alt", content: SITE_TITLE },
     ],
   }),
   component: HomePage,
@@ -342,10 +339,7 @@ function HomePage() {
               <p className="text-lg text-muted-foreground/30">
                 <T text={t.footer.inspiredBy} vars={{ magicuidesign: magicuiLink }} />
               </p>
-              <div className="flex flex-col items-end gap-1">
-                <SiteAge />
-                <PresenceCount />
-              </div>
+              <SiteAge />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-2 mb-8">
               <a
