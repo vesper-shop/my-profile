@@ -53,7 +53,7 @@ If you just want to connect and get to know each other, feel free to DM me direc
 
 If you would like to stay in touch over the long term, you can add me on WeChat through my homepage.
 
-If you have something important to discuss—such as an open-source matter, a project collaboration, or a specific question—I recommend emailing [pleasure9876@qq.com](mailto:pleasure9876@qq.com) and explaining why you are reaching out in your first message.
+If you have something important to discuss—such as an open-source matter, a project collaboration, or a specific question—I recommend emailing [hi@kawa.ee](mailto:hi@kawa.ee) and explaining why you are reaching out in your first message.
 
 Thank you for following me. I hope every day brings you something to smile about :-)`,
 };

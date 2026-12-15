@@ -45,4 +45,4 @@ Pleasure1234 is the personal site of Yiming Wang, a computer science student at 
 - Name: Yiming Wang
 - Alias: Pleasure1234 / Pleasurecruise
 - Location: Nottingham, UK
-- Email: pleasure9876@qq.com
+- Email: hi@kawa.ee

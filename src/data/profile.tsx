@@ -5,7 +5,7 @@ export const PROFILE = {
   location: "Nottingham, UK",
   avatarUrl: "https://avatars.githubusercontent.com/u/144885467",
   contact: {
-    email: "pleasure9876@qq.com",
+    email: "hi@kawa.ee",
     telegram: "@Pleasure12345678",
     wechat: "W3196812536",
     social: {
