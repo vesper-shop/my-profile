@@ -6,7 +6,8 @@ export default defineConfig({
     notFound: "404-page",
   },
   inference: {
-    appType: "void",
+    appType: "static",
+    outputDir: "dist/client",
   },
   cloudflare: {
     name: "my-profile",
