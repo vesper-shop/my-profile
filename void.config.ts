@@ -7,7 +7,7 @@ export default defineConfig({
   },
   inference: {
     appType: "static",
-    outputDir: "dist/client",
+    outputDir: "dist",
   },
   cloudflare: {
     name: "my-profile",

@@ -1,0 +1,261 @@
+---
+import { ARTICLES } from "../data/articles";
+import { EDUCATION, WORK } from "../data/experience";
+import { FRIENDS } from "../data/friends";
+import { PROFILE } from "../data/profile";
+import { LOCALE_META, LOCALES, STRINGS, type Locale } from "../i18n";
+import Highlight from "./Highlight.astro";
+import Icon from "./Icon.astro";
+import LinkCard from "./LinkCard.astro";
+import Music from "./Music.astro";
+import Signature from "./Signature.astro";
+
+type Props = { locale: Locale };
+
+const { locale } = Astro.props;
+const t = STRINGS[locale];
+const nextLocale = LOCALES[(LOCALES.indexOf(locale) + 1) % LOCALES.length];
+if (nextLocale === undefined) throw new Error(`Unknown locale ${locale}`);
+const nextMeta = LOCALE_META[nextLocale];
+
+const taglineParts = t.about.tagline.split(" | ");
+
+const iconLink =
+	"inline-flex size-6 items-center justify-center rounded-full transition-colors hover:bg-muted hover:text-foreground";
+const footerLink = "transition-colors hover:text-foreground";
+---
+
+<main class="mx-auto flex w-full max-w-2xl flex-col">
+	<section class="blur-fade" style="--delay: 0.04s">
+		<div class="mb-6 flex items-center justify-between">
+			<div class="flex items-center gap-4">
+				<div class="relative shrink-0">
+					<img
+						src={PROFILE.avatarUrl}
+						alt={PROFILE.name}
+						width="56"
+						height="56"
+						class="rounded-full transition-transform duration-700 ease-in-out hover:rotate-[360deg]"
+					/>
+					<Music locale={locale} />
+				</div>
+				<div class="flex flex-col">
+					<a
+						href="https://github.com/Pleasurecruise"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="dia-text font-heading text-[20px] font-medium">@{PROFILE.handle}</a
+					>
+					<p class="text-[14px]">{t.hero.role}</p>
+				</div>
+			</div>
+			<div class="text-muted-foreground/40 max-sm:hidden">
+				<Signature />
+			</div>
+		</div>
+	</section>
+
+	<section class="blur-fade mt-2 text-[15px] leading-relaxed" style="--delay: 0.08s">
+		<p>
+			{
+				taglineParts.map((part, index) => (
+					<>
+						{index > 0 && <span class="mx-1.5 text-muted-foreground/50">|</span>}
+						{part.split("{university}").map((text, slot) => (
+							<>
+								{slot > 0 && (
+									<Highlight>
+										<a
+											href="https://www.nottingham.ac.uk"
+											target="_blank"
+											rel="noopener noreferrer"
+											class="transition-colors hover:text-muted-foreground">UoN</a
+										>
+									</Highlight>
+								)}
+								{text}
+							</>
+						))}
+					</>
+				))
+			}
+		</p>
+	</section>
+
+	{
+		[
+			{ heading: t.experience.work, entries: WORK, delay: "0.12s" },
+			{ heading: t.experience.education, entries: EDUCATION, delay: "0.16s" },
+		].map((group) => (
+			<section class="blur-fade mt-10" style={`--delay: ${group.delay}`}>
+				<h2 class="mb-4 font-heading text-lg font-semibold">{group.heading}</h2>
+				<ul class="space-y-3">
+					{group.entries.map((entry) => (
+						<li class="flex items-center gap-3">
+							<img
+								src={entry.logo}
+								alt=""
+								width="36"
+								height="36"
+								loading="lazy"
+								class="size-9 shrink-0 rounded-md ring-1 ring-border"
+							/>
+							<div class="min-w-0 flex-1">
+								<a
+									href={entry.url}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="block truncate text-[15px] underline-offset-4 hover:underline"
+								>
+									{t.experience[entry.id].name}
+								</a>
+								<p class="truncate text-[13px] text-muted-foreground">{t.experience[entry.id].role}</p>
+							</div>
+							<p class="shrink-0 text-[13px] text-muted-foreground tabular-nums">{entry.dates}</p>
+						</li>
+					))}
+				</ul>
+			</section>
+		))
+	}
+
+	<section class="blur-fade mt-10" style="--delay: 0.2s">
+		<h2 class="mb-4 font-heading text-lg font-semibold">{t.articles.heading}</h2>
+		<ul class="space-y-2">
+			{
+				ARTICLES[locale].map((article) => (
+					<li>
+						<a
+							href={article.url}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="group flex items-baseline gap-4 text-[15px]"
+						>
+							<span class="min-w-0 flex-1 truncate underline-offset-4 group-hover:underline">{article.title}</span>
+							<span class="shrink-0 text-[13px] text-muted-foreground tabular-nums">{article.date}</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<section class="blur-fade mt-10" style="--delay: 0.24s">
+		<div class="flex flex-wrap items-center justify-between gap-4">
+			<h2 class="font-heading text-lg font-semibold">{t.friends.heading}</h2>
+			<ul class="flex -space-x-2" aria-label={t.friends.heading}>
+				{
+					FRIENDS.map((friend) => (
+						<li>
+							<a
+								href={friend.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								title={friend.name}
+								class="relative block rounded-full ring-2 ring-background transition-transform duration-200 hover:z-10 hover:-translate-y-1 focus-visible:z-10 focus-visible:-translate-y-1"
+							>
+								<img
+									src={friend.avatar}
+									alt={friend.name}
+									width="28"
+									height="28"
+									loading="lazy"
+									class="size-7 rounded-full bg-muted object-cover"
+								/>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+		<LinkCard locale={locale} />
+	</section>
+
+	<footer
+		class="blur-fade mt-14 mb-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs text-muted-foreground/70"
+		style="--delay: 0.32s"
+	>
+		<nav class="-ml-1.5 flex items-center text-muted-foreground" aria-label={t.connect.heading}>
+			{
+				PROFILE.links.map((link) => (
+					<a
+						href={link.url}
+						target="_blank"
+						rel="noopener noreferrer"
+						class={iconLink}
+						aria-label={link.name}
+						title={link.name}
+					>
+						<Icon name={link.icon} class="size-3.5" />
+					</a>
+				))
+			}
+			<a href={`mailto:${PROFILE.email}`} class={iconLink} aria-label={t.connect.email} title={t.connect.email}>
+				<Icon name="email" class="size-3.5" />
+			</a>
+			<span class="mx-1.5 h-3.5 w-px bg-border" aria-hidden="true"></span>
+			<a href={nextMeta.path} hreflang={nextMeta.lang} class={iconLink} aria-label={nextMeta.label} title={nextMeta.label}>
+				<Icon name="globe" class="size-3.5" />
+			</a>
+			<button type="button" class:list={[iconLink, "cursor-pointer"]} data-theme-toggle aria-label={t.ui.theme} title={t.ui.theme}>
+				<Icon name="sun" class="size-3.5 dark:hidden" />
+				<Icon name="moon" class="hidden size-3.5 dark:block" />
+			</button>
+			<a
+				href={PROFILE.sponsorUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+				class={iconLink}
+				aria-label={t.ui.sponsor}
+				title={t.ui.sponsor}
+			>
+				<Icon name="sponsor" class="size-3.5" />
+			</a>
+		</nav>
+		<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+			<a href="https://github.com/Pleasurecruise/my-profile" target="_blank" rel="noopener noreferrer" class={footerLink}>
+				{t.footer.sourceCode}
+			</a>
+			<a href="https://beian.miit.gov.cn" target="_blank" rel="noopener noreferrer" class={footerLink}>
+				ICP No.2023040885-2
+			</a>
+			<a href="https://icp.gov.moe/?keyword=20240608" target="_blank" rel="noopener noreferrer" class={footerLink}>
+				萌 ICP No.20240608
+			</a>
+		</div>
+	</footer>
+</main>
+
+<script>
+	const media = window.matchMedia("(prefers-color-scheme: dark)");
+	const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+	const setTheme = (next: "light" | "dark") => {
+		const system = media.matches ? "dark" : "light";
+		if (next === system) localStorage.removeItem("theme");
+		else localStorage.setItem("theme", next);
+		document.documentElement.classList.toggle("dark", next === "dark");
+	};
+
+	for (const button of document.querySelectorAll<HTMLElement>("[data-theme-toggle]")) {
+		button.addEventListener("click", () => {
+			const next = document.documentElement.classList.contains("dark") ? "light" : "dark";
+			if (reducedMotion.matches) {
+				setTheme(next);
+				return;
+			}
+			const { top, left, width, height } = button.getBoundingClientRect();
+			const x = left + width / 2;
+			const y = top + height / 2;
+			const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+			const transition = document.startViewTransition(() => setTheme(next));
+			void transition.ready.then(() => {
+				document.documentElement.animate(
+					{ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+					{ duration: 400, easing: "ease-in-out", pseudoElement: "::view-transition-new(root)" },
+				);
+			});
+		});
+	}
+
+</script>

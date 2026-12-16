@@ -33,7 +33,9 @@ yarn-error.log*
 
 # tools
 .claude
-.tanstack
 .wrangler
 .void
 .void-wrangler.jsonc
+
+# astro
+.astro

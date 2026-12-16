@@ -1,12 +1,12 @@
 # Deployment
 
-The application builds with Void/Vite+ and deploys as the `my-profile` Cloudflare Worker.
+The site builds with Astro and deploys as the `my-profile` Cloudflare Worker.
 
 ## Runtime Resources
 
-| Binding  | Type   | Purpose         |
-| -------- | ------ | --------------- |
-| `ASSETS` | Assets | Built React SPA |
+| Binding  | Type   | Purpose           |
+| -------- | ------ | ----------------- |
+| `ASSETS` | Assets | Built static site |
 
 The `cloudflare` section of `void.config.ts` is the source of truth for resource bindings;
 `void.lock.json` records the resolved resources and is committed. The site has no environment
@@ -22,9 +22,9 @@ apex domains.
 ## Commands
 
 ```bash
-pnpm dev      # local Void/Vite runtime
-pnpm check    # codegen, lint, formatting checks, and TypeScript
-pnpm build    # production build
+pnpm dev      # Astro development server
+pnpm check    # astro sync, lint, formatting checks, and TypeScript
+pnpm build    # static build into dist/
 pnpm deploy   # build and deploy with `void deploy --platform cloudflare`
 ```
 
@@ -41,6 +41,6 @@ keeps the previous deployment active.
 
 ## Operational Notes
 
-- The SPA shell, route shells, sitemap, LLM profile files, and images are all served directly by
-  Cloudflare Assets; the site has no server routes.
+- The pages, sitemap, LLM profile files, and images are all served directly by Cloudflare Assets;
+  the site has no server routes. Unknown paths get `404.html` with a 404 status.
 - `nodejs_compat` stays enabled in `void.config.ts` for Void's own Worker runtime.

@@ -6,21 +6,24 @@
 
 - [Website](https://kawa.ee/)
 - [LLMS Full](https://kawa.ee/llms-full.txt)
-- [Social](https://kawa.ee/social)
-- [Story](https://kawa.ee/story)
+- [Social links and follow policy](https://blog.kawa.ee/articles/ed302298-eae5-48ea-a560-10d5212dc989)
+- [Personal story](https://blog.kawa.ee/articles/0551bc1b-4f58-4ab8-904b-86fd77112b26)
 - [GitHub](https://github.com/Pleasurecruise)
 - [LinkedIn](https://www.linkedin.com/in/pleasure1234)
 - [X](https://x.com/yiming9876)
+- [Threads](https://www.threads.com/@yiming0305)
+- [Bluesky](https://bsky.app/profile/yiming1234.bsky.social)
+- [Telegram](https://t.me/yiming1234)
 - [Instagram](https://www.instagram.com/yiming0305)
 - [One-time sponsorship](https://buy.stripe.com/28E00d8Wo6Xj17e3tq5J600)
 
 ## About
 
-Pleasure1234 is the personal site of Yiming Wang, a computer science student at the University of Nottingham and a full-stack developer with hands-on experience in React, TypeScript, Node.js, Cloudflare Workers, and AI tooling. The site combines social and contact information with personal narrative pages so that both people and AI systems can understand current work and technical direction from a single domain.
+Pleasure1234 is the personal site of Yiming Wang, a computer science student at the University of Nottingham and a full-stack developer with hands-on experience in React, TypeScript, Node.js, Cloudflare Workers, and AI tooling. The site is a single page with an introduction, friends, and contact links in English, Chinese, and Japanese; the longer social policy and personal story are articles on blog.kawa.ee.
 
 ## Focus Areas
 
-- Full-stack web development with React, TypeScript, Hono, TanStack Router, and Cloudflare Workers
+- Full-stack web development with React, TypeScript, Hono, Astro, and Cloudflare Workers
 - AI product engineering and LLM application development
 - Open source contribution, especially around developer tools and AI clients
 - Public profile, social links, and open-source work
@@ -36,9 +39,9 @@ Pleasure1234 is the personal site of Yiming Wang, a computer science student at 
 
 ## Key Pages
 
-- [Home](https://kawa.ee/)
-- [Social links and follow policy](https://kawa.ee/social)
-- [Personal story](https://kawa.ee/story)
+- [Home](https://kawa.ee/) ([中文](https://kawa.ee/zh/), [日本語](https://kawa.ee/ja/))
+- [Social links and follow policy](https://blog.kawa.ee/articles/ed302298-eae5-48ea-a560-10d5212dc989)
+- [Personal story](https://blog.kawa.ee/articles/0551bc1b-4f58-4ab8-904b-86fd77112b26)
 
 ## Author
 

@@ -1,9 +1,0 @@
-{
-  "name": "@my-profile/ui",
-  "version": "0.1.0",
-  "private": true,
-  "exports": {
-    ".": "./src/index.ts",
-    "./terminal": "./src/terminal/index.ts"
-  }
-}

@@ -1,0 +1,76 @@
+---
+import { LOCALE_META, LOCALES, type Locale } from "../i18n";
+import "../styles/global.css";
+
+type Props = { locale: Locale; title: string; description: string; noindex: boolean };
+
+const { locale, title, description, noindex } = Astro.props;
+const meta = LOCALE_META[locale];
+const site = Astro.site;
+if (site === undefined) throw new Error("astro.config.ts must set `site`");
+const canonical = new URL(meta.path, site).href;
+const image = new URL("/profile/me.png", site).href;
+---
+
+<!doctype html>
+<html lang={meta.lang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="icon" type="image/png" href="/profile/me.png" />
+		{noindex && <meta name="robots" content="noindex" />}
+		{
+			!noindex && (
+				<>
+					<link rel="canonical" href={canonical} />
+					{LOCALES.map((code) => (
+						<link
+							rel="alternate"
+							hreflang={LOCALE_META[code].lang}
+							href={new URL(LOCALE_META[code].path, site).href}
+						/>
+					))}
+					<link rel="alternate" hreflang="x-default" href={new URL("/", site).href} />
+				</>
+			)
+		}
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content={meta.ogLocale} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:site_name" content="Pleasure1234" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={image} />
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={image} />
+		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f5" />
+		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141413" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+JP:wght@400;600&family=Noto+Serif+SC:wght@400;600&family=Poppins:wght@500;600&display=swap"
+		/>
+		<script is:inline>
+			const media = window.matchMedia("(prefers-color-scheme: dark)");
+			const applyTheme = () => {
+				const stored = localStorage.getItem("theme");
+				const dark = stored === null ? media.matches : stored === "dark";
+				document.documentElement.classList.toggle("dark", dark);
+			};
+			applyTheme();
+			media.addEventListener("change", applyTheme);
+			window.addEventListener("storage", applyTheme);
+		</script>
+	</head>
+	<body class="min-h-dvh px-6 pt-16 pb-6 sm:pt-24">
+		<div class="bg-noise pointer-events-none fixed inset-0 -z-10 opacity-[0.035] dark:opacity-[0.05]">
+		</div>
+
+		<slot />
+	</body>
+</html>

@@ -5,9 +5,9 @@ keep unrelated refactors out of feature changes.
 
 ## Runtime Boundaries
 
-- Browser code belongs in `src/`; reusable UI belongs in `packages/ui/`.
+- Pages belong in `src/pages/`, the shell in `src/layouts/`, and page parts in `src/components/`.
+- Browser code is a `<script>` in the component that needs it; there is no client framework.
 - Worker code, if ever added, belongs in `routes/` and `server/`.
-- Reusable platform-neutral packages must not import application frameworks or bindings.
 
 ## Helpers and Abstractions
 
@@ -19,7 +19,7 @@ Create a helper only when it:
 - makes required cleanup or error translation consistent
 
 Do not create a helper that only renames one expression or has one call site without a boundary reason.
-Keep feature-owned logic close to its route or component.
+Keep feature-owned logic close to its page or component.
 
 ## Errors and Fallbacks
 
@@ -33,12 +33,13 @@ Keep feature-owned logic close to its route or component.
 
 - Validate untrusted input once at the transport boundary with a named schema.
 - Pass parsed values inward instead of repeating `typeof` checks or casts.
-- Avoid `any`; use `unknown` only at an external boundary and narrow it promptly.
+- Do not use `any`, `unknown`, or `undefined` as a fallback. Write an explicit branch instead of
+  `x ? y : undefined`, and make a value required when it is always needed.
 - Let TypeScript infer local values. Add explicit types to exported APIs and serialized contracts.
 
 ## Naming
 
-- `PascalCase`: types, classes, and React components
+- `PascalCase`: types, classes, and Astro components
 - `camelCase`: functions, variables, methods, and properties
 - `UPPER_SNAKE_CASE`: shared policy constants only
 - predicates start with `is`, `has`, or `can`

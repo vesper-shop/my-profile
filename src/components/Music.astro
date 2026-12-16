@@ -1,0 +1,86 @@
+---
+import Icon from "./Icon.astro";
+import { STRINGS, type Locale } from "../i18n";
+
+type Props = { locale: Locale };
+
+const { ui } = STRINGS[Astro.props.locale];
+---
+
+<audio data-music-audio preload="none"></audio>
+<button
+	type="button"
+	data-music
+	data-state="idle"
+	data-play-label={ui.playMusic}
+	data-pause-label={ui.pauseMusic}
+	aria-label={ui.playMusic}
+	aria-pressed="false"
+	title={ui.playMusic}
+	class="absolute -right-1 -bottom-1 inline-flex size-6 cursor-pointer items-center justify-center rounded-full border border-border bg-background text-muted-foreground transition-colors hover:text-foreground data-[state=playing]:border-accent data-[state=playing]:bg-accent data-[state=playing]:text-background"
+>
+	<Icon name="headphones" class="size-3.5" />
+</button>
+
+<script>
+	const origin = "https://img.yiming1234.cn/minecraft/music/game/";
+	const tracks = [
+		{ file: "sweden", title: "Sweden" },
+		{ file: "wet_hands", title: "Wet Hands" },
+		{ file: "minecraft", title: "Minecraft" },
+		{ file: "subwoofer_lullaby", title: "Subwoofer Lullaby" },
+		{ file: "mice_on_venus", title: "Mice on Venus" },
+		{ file: "living_mice", title: "Living Mice" },
+		{ file: "clark", title: "Clark" },
+		{ file: "key", title: "Key" },
+		{ file: "oxygene", title: "Oxygène" },
+		{ file: "comforting_memories", title: "Comforting Memories" },
+		{ file: "floating_dream", title: "Floating Dream" },
+		{ file: "an_ordinary_day", title: "An Ordinary Day" },
+		{ file: "left_to_bloom", title: "Left to Bloom" },
+		{ file: "one_more_day", title: "One More Day" },
+		{ file: "echo_in_the_wind", title: "Echo in the Wind" },
+		{ file: "a_familiar_room", title: "A Familiar Room" },
+		{ file: "featherfall", title: "Featherfall" },
+		{ file: "komorebi", title: "Komorebi" },
+		{ file: "yakusoku", title: "Yakusoku" },
+	];
+	const trackUrl = (file: string) => `${origin}${file}.ogg`;
+
+	const button = document.querySelector<HTMLButtonElement>("[data-music]");
+	const audio = document.querySelector<HTMLAudioElement>("[data-music-audio]");
+	if (!button || !audio) throw new Error("Music controls are missing");
+	const { playLabel, pauseLabel } = button.dataset;
+	if (playLabel === undefined || pauseLabel === undefined) throw new Error("Music labels are missing");
+
+	const show = (state: "playing" | "paused", label: string) => {
+		button.dataset.state = state;
+		button.setAttribute("aria-pressed", String(state === "playing"));
+		button.setAttribute("aria-label", label);
+		button.title = label;
+	};
+
+	const start = () => audio.play().catch(() => show("paused", playLabel));
+
+	const playRandom = () => {
+		const choices = tracks.filter(({ file }) => audio.src !== trackUrl(file));
+		const track = choices[Math.floor(Math.random() * choices.length)];
+		if (!track) throw new Error("No track to play");
+		audio.src = trackUrl(track.file);
+		audio.volume = 0.5;
+		void start();
+	};
+
+	audio.addEventListener("play", () => {
+		const track = tracks.find(({ file }) => audio.src === trackUrl(file));
+		if (!track) throw new Error(`Unknown track: ${audio.src}`);
+		show("playing", `${pauseLabel} · ${track.title}`);
+	});
+	audio.addEventListener("pause", () => show("paused", playLabel));
+	audio.addEventListener("ended", playRandom);
+	button.addEventListener("click", () => {
+		if (button.dataset.state === "idle") playRandom();
+		else if (audio.paused) void start();
+		else audio.pause();
+	});
+</script>

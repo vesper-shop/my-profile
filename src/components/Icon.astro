@@ -1,0 +1,33 @@
+---
+import { ICONS, type IconName } from "./icons";
+
+type Props = { name: IconName; class: string };
+
+const { name, class: className } = Astro.props;
+const icon = ICONS[name];
+---
+
+{
+	icon.stroke ? (
+		<svg
+			xmlns="http://www.w3.org/2000/svg"
+			viewBox={icon.viewBox}
+			class={className}
+			aria-hidden="true"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="2"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			set:html={icon.body}
+		/>
+	) : (
+		<svg
+			xmlns="http://www.w3.org/2000/svg"
+			viewBox={icon.viewBox}
+			class={className}
+			aria-hidden="true"
+			set:html={icon.body}
+		/>
+	)
+}

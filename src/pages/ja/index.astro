@@ -1,0 +1,9 @@
+---
+import Home from "../../components/Home.astro";
+import Layout from "../../layouts/Layout.astro";
+import { STRINGS } from "../../i18n";
+---
+
+<Layout locale="ja" title="Pleasure1234" description={STRINGS.ja.meta.description} noindex={false}>
+	<Home locale="ja" />
+</Layout>

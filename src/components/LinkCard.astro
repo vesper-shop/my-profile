@@ -1,0 +1,79 @@
+---
+import Icon from "./Icon.astro";
+import { PROFILE } from "../data/profile";
+import { STRINGS, type Locale } from "../i18n";
+
+type Props = { locale: Locale };
+
+const { friends } = STRINGS[Astro.props.locale];
+const site = Astro.site;
+if (site === undefined) throw new Error("astro.config.ts must set `site`");
+const avatar = new URL("/profile/me.png", site).href;
+const details = [
+	`name: ${PROFILE.handle}`,
+	`url: ${site.href}`,
+	`avatar: ${avatar}`,
+	`description: ${friends.description}`,
+].join("\n");
+const action =
+	"inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-border px-2.5 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground";
+---
+
+<div class="mt-4 flex items-center gap-3 rounded-2xl border border-border p-3">
+	<img src={avatar} alt="" width="40" height="40" loading="lazy" class="size-10 shrink-0 rounded-full" />
+	<div class="min-w-0 flex-1">
+		<p class="flex items-baseline gap-2">
+			<span class="font-heading text-sm font-medium">{PROFILE.handle}</span>
+			<span class="truncate text-xs text-muted-foreground">{site.host}</span>
+		</p>
+		<p class="truncate text-xs text-muted-foreground">{friends.description}</p>
+	</div>
+	<button
+		type="button"
+		data-link-copy
+		data-details={details}
+		data-copy={friends.copy}
+		data-copied={friends.copied}
+		class={action}
+	>
+		<span class="contents" data-link-copy-idle><Icon name="copy" class="size-3.5" /></span>
+		<span class="hidden" data-link-copy-done><Icon name="check" class="size-3.5" /></span>
+		<span data-link-copy-label class="max-sm:sr-only">{friends.copy}</span>
+	</button>
+	<a
+		href="https://github.com/vesper-shop/my-profile/pulls"
+		target="_blank"
+		rel="noopener noreferrer"
+		class={action}
+	>
+		<Icon name="pullRequest" class="size-3.5" />
+		<span class="max-sm:sr-only">{friends.exchange}</span>
+	</a>
+</div>
+
+<script>
+	const button = document.querySelector<HTMLButtonElement>("[data-link-copy]");
+	const idle = button?.querySelector<HTMLElement>("[data-link-copy-idle]");
+	const done = button?.querySelector<HTMLElement>("[data-link-copy-done]");
+	const label = button?.querySelector<HTMLElement>("[data-link-copy-label]");
+	if (!button || !idle || !done || !label) throw new Error("Link card controls are missing");
+	const { details, copy, copied } = button.dataset;
+	if (details === undefined || copy === undefined || copied === undefined) {
+		throw new Error("Link card data is missing");
+	}
+
+	const mark = (isDone: boolean) => {
+		idle.classList.toggle("hidden", isDone);
+		idle.classList.toggle("contents", !isDone);
+		done.classList.toggle("hidden", !isDone);
+		done.classList.toggle("contents", isDone);
+		label.textContent = isDone ? copied : copy;
+	};
+
+	button.addEventListener("click", () => {
+		void navigator.clipboard.writeText(details).then(() => {
+			mark(true);
+			setTimeout(() => mark(false), 1500);
+		});
+	});
+</script>

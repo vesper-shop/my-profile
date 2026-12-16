@@ -1,0 +1,35 @@
+<span class="relative inline-block" data-underline><slot /></span>
+
+<script>
+  import { annotate } from "rough-notation";
+
+  const animate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const color = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
+  if (color === "") throw new Error("The --accent colour token is not defined");
+
+  void document.fonts.ready.then(() => {
+    const annotations = [...document.querySelectorAll<HTMLElement>("[data-underline]")].map(
+      (element) => {
+        const annotation = annotate(element, {
+          type: "underline",
+          color,
+          strokeWidth: 1.5,
+          animate,
+          animationDuration: 600,
+          iterations: 2,
+          padding: 2,
+          multiline: true,
+        });
+        annotation.show();
+        return annotation;
+      },
+    );
+      const redraw = new ResizeObserver(() => {
+      for (const annotation of annotations) {
+        annotation.hide();
+        annotation.show();
+      }
+    });
+    for (const element of document.querySelectorAll("main p")) redraw.observe(element);
+  });
+</script>
