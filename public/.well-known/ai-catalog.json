@@ -1,0 +1,17 @@
+{
+  "specVersion": "0.9",
+  "entries": [
+    {
+      "identifier": "urn:air:blog.kawa.ee:my-blog:mcp",
+      "displayName": "my blog",
+      "type": "application/mcp-server-card+json",
+      "url": "https://blog.kawa.ee/api/mcp/server-card"
+    },
+    {
+      "identifier": "urn:air:memos.kawa.ee:my-memos:mcp",
+      "displayName": "My Memos",
+      "type": "application/mcp-server-card+json",
+      "url": "https://memos.kawa.ee/api/mcp/server-card"
+    }
+  ]
+}

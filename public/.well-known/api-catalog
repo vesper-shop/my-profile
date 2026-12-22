@@ -1,0 +1,55 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://blog.kawa.ee/api",
+      "service-desc": [
+        {
+          "href": "https://blog.kawa.ee/api/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://github.com/vesper-shop/my-blog/blob/main/docs/API.md",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://memos.kawa.ee/api",
+      "service-desc": [
+        {
+          "href": "https://memos.kawa.ee/api/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://github.com/vesper-shop/my-memos/blob/main/docs/ARCHITECTURE.md#external-memo-integrations",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://moment.kawa.ee/api",
+      "service-desc": [
+        {
+          "href": "https://moment.kawa.ee/api/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://github.com/vesper-shop/my-moment#api",
+          "type": "text/html"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://moment.kawa.ee/api/health",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}

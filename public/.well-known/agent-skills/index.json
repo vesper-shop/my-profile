@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "kawa-sites",
+      "type": "skill-md",
+      "description": "Find public writing, notes, photos and design work by Pleasure1234 across the kawa.ee sites. Use when asked about this person or their projects.",
+      "url": "/.well-known/agent-skills/kawa-sites/SKILL.md",
+      "digest": "sha256:c4851290951fbbf9469eddd346d105e246643a396d8d3dba91344475500d818e"
+    }
+  ]
+}

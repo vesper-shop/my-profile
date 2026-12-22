@@ -46,6 +46,7 @@ const structuredData = JSON.stringify({
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<link rel="icon" type="image/png" sizes="96x96" href="/profile/icon.png" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 		{noindex && <meta name="robots" content="noindex" />}
 		{
 			!noindex && (
@@ -61,6 +62,7 @@ const structuredData = JSON.stringify({
 						/>
 					))}
 					<link rel="alternate" hreflang="x-default" href={new URL("/", site).href} />
+					<link rel="alternate" type="text/markdown" href={`${canonical}index.md`} />
 					<script is:inline type="application/ld+json" set:html={structuredData} />
 				</>
 			)

@@ -19,6 +19,16 @@ to the Worker as custom domains. Cloudflare Single Redirects, configured on each
 this repository, run before the Worker and send `www.kawa.ee` and `www.yiming1234.cn` (301) to their
 apex domains.
 
+Transform Rules on the `kawa.ee` zone answer `Accept: text/markdown` with the built `index.md` files
+and add `Vary: Accept`, the home page `Link` header, and the content types of
+`/.well-known/api-catalog` and `/.well-known/ai-catalog.json`. The negotiation, `Vary`, and `Link`
+rules also cover `design.kawa.ee`, `ui.kawa.ee`, and `sticker.kawa.ee`. Another rule serves the MCP
+server cards of `blog.kawa.ee` and `memos.kawa.ee` at `/.well-known/mcp/server-card.json`. Do not add
+`_headers` or `routing.headers`: either puts a Worker in front of every request.
+
+The zone is signed with DNSSEC, and NETIM holds its key. Delete the key there before changing
+nameservers. `SVCB` records under `_agents` announce the AI catalog and the two MCP servers (DNS-AID).
+
 ## Commands
 
 ```bash
