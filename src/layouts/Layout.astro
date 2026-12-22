@@ -28,6 +28,7 @@ const structuredData = JSON.stringify({
 	inLanguage: meta.lang,
 	mainEntity: {
 		"@type": "Person",
+		"@id": new URL("/#person", site).href,
 		name: PROFILE.name,
 		alternateName: PROFILE.handle,
 		description,

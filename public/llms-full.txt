@@ -60,6 +60,8 @@ Yiming Wang is a computer science student at the University of Nottingham and an
 - [Moment](https://moment.kawa.ee/): photo gallery. Current list: https://moment.kawa.ee/llms.txt
 - [Design](https://design.kawa.ee/): personal design system
 - [UI](https://ui.kawa.ee/): React UIs built on Base UI
+- [Sticker](https://sticker.kawa.ee/): Vesper (柒夜), an original character, with chat stickers and character notes
+- [Vesper](https://noted-this.date/): a private, encrypted journal named after her; Memos and Moment read from it
 
 ## Focus Areas
 
