@@ -21,7 +21,8 @@ text uses the warmer `#6b6a64` (5.2:1).
 
 ## Type
 
-- Body: Lora, then Georgia.
+- Body: Lora, then Georgia. The Latin fonts are self-hosted through Fontsource; `/zh/` and `/ja/` also load
+  Noto Serif from Google Fonts without blocking the first paint, cut to the characters the page uses.
 - Headings and labels: Poppins, then Arial (`font-heading`).
 - Chinese and Japanese: Noto Serif SC and Noto Serif JP, chosen by the page language.
 - The signature: Dancing Script.

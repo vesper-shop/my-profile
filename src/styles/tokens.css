@@ -7,7 +7,7 @@
   --color-ring: var(--ring);
   --color-accent: var(--accent);
 
-  --font-body: "Lora", var(--font-cjk), Georgia, serif;
+  --font-body: "Lora Variable", var(--font-cjk), Georgia, serif;
   --font-heading: "Poppins", var(--font-cjk), Arial, sans-serif;
   --font-signature: "Dancing Script", cursive;
 }

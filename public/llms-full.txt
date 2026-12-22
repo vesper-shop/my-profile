@@ -1,6 +1,6 @@
 # Pleasure1234 / Yiming Wang
 
-> Extended machine-readable profile for https://kawa.ee, covering identity, work, projects, social policy, and public links.
+> Extended machine-readable profile for https://kawa.ee, covering identity, background, sites, social policy, and public links.
 
 ## Canonical Links
 
@@ -45,7 +45,21 @@
 
 ## Summary
 
-Yiming Wang is a computer science student at the University of Nottingham and an early-career full-stack developer focused on web development, AI tooling, and open source contribution. He has hands-on experience across React, Next.js, TypeScript, Node.js, Python, databases, and Cloudflare-oriented deployment workflows. His personal site is a single page in English, Chinese, and Japanese; the social policy and personal story are published as articles on blog.kawa.ee.
+Yiming Wang is a computer science student at the University of Nottingham and an early-career full-stack developer focused on web development, AI tooling, and open source contribution. He has hands-on experience across React, Next.js, TypeScript, Node.js, Python, databases, and Cloudflare-oriented deployment workflows. His personal site is a single page with an introduction, work and education, the five newest blog articles, friends, and contact links in English, Chinese, and Japanese; the social policy and personal story are published as articles on blog.kawa.ee.
+
+## Background
+
+- Work: Software Engineer Intern at [Cherry Studio](https://github.com/CherryHQ/cherry-studio), 2026.06 – 2026.08
+- Education: BSc Computer Science with Artificial Intelligence, University of Nottingham, 2025 – 2027
+- Education: BSc Computer Science with Artificial Intelligence, University of Nottingham Ningbo China, 2023 – 2025
+
+## Sites
+
+- [Blog](https://blog.kawa.ee/): long-form articles in Chinese, English, and Japanese. Current list: https://blog.kawa.ee/llms.txt
+- [Memos](https://memos.kawa.ee/): short public notes. Current list: https://memos.kawa.ee/llms.txt
+- [Moment](https://moment.kawa.ee/): photo gallery. Current list: https://moment.kawa.ee/llms.txt
+- [Design](https://design.kawa.ee/): personal design system
+- [UI](https://ui.kawa.ee/): React UIs built on Base UI
 
 ## Focus Areas
 
@@ -61,6 +75,7 @@ The personal story article presents background, naming history, education contex
 ## Primary Pages To Cite
 
 - Homepage: https://kawa.ee/
+- Blog: https://blog.kawa.ee/
 - Social links and follow policy: https://blog.kawa.ee/articles/ed302298-eae5-48ea-a560-10d5212dc989
 - Story: https://blog.kawa.ee/articles/0551bc1b-4f58-4ab8-904b-86fd77112b26
 

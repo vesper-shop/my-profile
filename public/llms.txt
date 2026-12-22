@@ -19,7 +19,21 @@
 
 ## About
 
-Pleasure1234 is the personal site of Yiming Wang, a computer science student at the University of Nottingham and a full-stack developer with hands-on experience in React, TypeScript, Node.js, Cloudflare Workers, and AI tooling. The site is a single page with an introduction, friends, and contact links in English, Chinese, and Japanese; the longer social policy and personal story are articles on blog.kawa.ee.
+Pleasure1234 is the personal site of Yiming Wang, a computer science student at the University of Nottingham and a full-stack developer with hands-on experience in React, TypeScript, Node.js, Cloudflare Workers, and AI tooling. The site is a single page with an introduction, work and education, the five newest blog articles, friends, and contact links in English, Chinese, and Japanese; the longer social policy and personal story are articles on blog.kawa.ee.
+
+## Background
+
+- Work: Software Engineer Intern at [Cherry Studio](https://github.com/CherryHQ/cherry-studio), 2026.06 – 2026.08
+- Education: BSc Computer Science with Artificial Intelligence, University of Nottingham, 2025 – 2027
+- Education: BSc Computer Science with Artificial Intelligence, University of Nottingham Ningbo China, 2023 – 2025
+
+## Sites
+
+- [Blog](https://blog.kawa.ee/): long-form articles in Chinese, English, and Japanese. Current list: https://blog.kawa.ee/llms.txt
+- [Memos](https://memos.kawa.ee/): short public notes. Current list: https://memos.kawa.ee/llms.txt
+- [Moment](https://moment.kawa.ee/): photo gallery. Current list: https://moment.kawa.ee/llms.txt
+- [Design](https://design.kawa.ee/): personal design system
+- [UI](https://ui.kawa.ee/): React UIs built on Base UI
 
 ## Focus Areas
 

@@ -10,9 +10,13 @@
     "deploy": "void deploy --platform cloudflare",
     "check": "astro sync && vp check",
     "lint": "astro sync && vp lint",
-    "format": "vp fmt"
+    "format": "vp fmt",
+    "perf": "lhci autorun"
   },
   "dependencies": {
+    "@fontsource-variable/lora": "5.3.1",
+    "@fontsource/dancing-script": "5.3.1",
+    "@fontsource/poppins": "5.3.1",
     "astro": "7.5.1",
     "rough-notation": "0.5.1"
   },

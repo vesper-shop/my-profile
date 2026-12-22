@@ -1,4 +1,8 @@
 @import "tailwindcss";
+@import "@fontsource-variable/lora/wght.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/dancing-script/600.css";
 @import "./tokens.css";
 
 @custom-variant dark (&:where(.dark, .dark *));

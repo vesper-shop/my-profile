@@ -22,6 +22,7 @@ pnpm deploy    # Build and deploy with Void
 pnpm check     # astro sync, formatting, lint, and TypeScript checks
 pnpm lint      # astro sync plus Vite+ lint
 pnpm format    # Vite+ formatting
+pnpm perf      # Lighthouse budgets on the live site; needs the global lhci (npm:@lhci/cli)
 ```
 
 ## Architecture

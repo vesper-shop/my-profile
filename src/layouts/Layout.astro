@@ -1,15 +1,41 @@
 ---
+import loraLatin from "@fontsource-variable/lora/files/lora-latin-wght-normal.woff2?url";
+import CjkFont from "../components/CjkFont.astro";
+import { PROFILE } from "../data/profile";
 import { LOCALE_META, LOCALES, type Locale } from "../i18n";
 import "../styles/global.css";
 
 type Props = { locale: Locale; title: string; description: string; noindex: boolean };
 
+const CJK_FAMILY: Record<Locale, string | null> = {
+	en: null,
+	zh: "Noto Serif SC",
+	ja: "Noto Serif JP",
+};
+
 const { locale, title, description, noindex } = Astro.props;
+const cjkFamily = CJK_FAMILY[locale];
+const content = await Astro.slots.render("default");
 const meta = LOCALE_META[locale];
 const site = Astro.site;
 if (site === undefined) throw new Error("astro.config.ts must set `site`");
 const canonical = new URL(meta.path, site).href;
 const image = new URL("/profile/me.png", site).href;
+const structuredData = JSON.stringify({
+	"@context": "https://schema.org",
+	"@type": "ProfilePage",
+	url: canonical,
+	inLanguage: meta.lang,
+	mainEntity: {
+		"@type": "Person",
+		name: PROFILE.name,
+		alternateName: PROFILE.handle,
+		description,
+		url: site.href,
+		image,
+		sameAs: PROFILE.links.map((link) => link.url),
+	},
+});
 ---
 
 <!doctype html>
@@ -19,11 +45,13 @@ const image = new URL("/profile/me.png", site).href;
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
-		<link rel="icon" type="image/png" href="/profile/me.png" />
+		<link rel="icon" type="image/png" sizes="96x96" href="/profile/icon.png" />
 		{noindex && <meta name="robots" content="noindex" />}
 		{
 			!noindex && (
 				<>
+					<meta name="robots" content="index, follow, max-image-preview:large" />
+					<meta name="360-site-verification" content="6c7d59dd0adb934a5bd0009a109dc41e" />
 					<link rel="canonical" href={canonical} />
 					{LOCALES.map((code) => (
 						<link
@@ -33,6 +61,7 @@ const image = new URL("/profile/me.png", site).href;
 						/>
 					))}
 					<link rel="alternate" hreflang="x-default" href={new URL("/", site).href} />
+					<script is:inline type="application/ld+json" set:html={structuredData} />
 				</>
 			)
 		}
@@ -49,12 +78,8 @@ const image = new URL("/profile/me.png", site).href;
 		<meta name="twitter:image" content={image} />
 		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f5" />
 		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141413" />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			rel="stylesheet"
-			href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+JP:wght@400;600&family=Noto+Serif+SC:wght@400;600&family=Poppins:wght@500;600&display=swap"
-		/>
+		<link rel="preload" as="font" type="font/woff2" href={loraLatin} crossorigin />
+		{cjkFamily !== null && <CjkFont family={cjkFamily} content={content} />}
 		<script is:inline>
 			const media = window.matchMedia("(prefers-color-scheme: dark)");
 			const applyTheme = () => {
@@ -71,6 +96,6 @@ const image = new URL("/profile/me.png", site).href;
 		<div class="bg-noise pointer-events-none fixed inset-0 -z-10 opacity-[0.035] dark:opacity-[0.05]">
 		</div>
 
-		<slot />
+		<Fragment set:html={content} />
 	</body>
 </html>

@@ -1,7 +1,7 @@
 export const PROFILE = {
   name: "Yiming Wang",
   handle: "Pleasure1234",
-  avatarUrl: "https://avatars.githubusercontent.com/u/144885467",
+  avatarUrl: "/profile/avatar.webp",
   email: "hi@kawa.ee",
   sponsorUrl: "https://buy.stripe.com/28E00d8Wo6Xj17e3tq5J600",
   links: [

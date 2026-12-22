@@ -1,0 +1,17 @@
+---
+type Props = { family: string; content: string };
+
+const { family, content } = Astro.props;
+const stylesheet = new URL("https://fonts.googleapis.com/css2");
+stylesheet.searchParams.set("family", `${family}:wght@400;600`);
+stylesheet.searchParams.set("display", "swap");
+stylesheet.searchParams.set(
+	"text",
+	[...new Set(content.match(/\P{ASCII}/gu))].sort().join(""),
+);
+---
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href={stylesheet.href} media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href={stylesheet.href} /></noscript>
