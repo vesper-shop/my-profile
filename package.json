@@ -8,24 +8,27 @@
     "build": "astro build",
     "preview": "astro preview",
     "deploy": "void deploy --platform cloudflare",
-    "check": "astro sync && vp check",
+    "check": "astro sync && vp check && tsc --noEmit --runExternalCode -p tsconfig.astro.json",
     "lint": "astro sync && vp lint",
     "format": "vp fmt",
-    "perf": "lhci autorun"
+    "perf": "lhci autorun",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@fontsource-variable/lora": "5.3.1",
     "@fontsource/dancing-script": "5.3.1",
     "@fontsource/poppins": "5.3.1",
-    "astro": "7.5.1",
+    "astro": "7.5.3",
     "rough-notation": "0.5.1"
   },
   "devDependencies": {
+    "@astrojs/ts-content-mapper": "0.2.1",
+    "@playwright/test": "1.66.1",
     "@tailwindcss/vite": "4.3.5",
     "tailwindcss": "4.3.5",
-    "typescript": "7.0.2",
-    "vite-plus": "1.10.0",
-    "void": "1.15.0"
+    "typescript": "7.1.2",
+    "vite-plus": "1.12.0",
+    "void": "1.20.0"
   },
-  "packageManager": "pnpm@12.29.0"
+  "packageManager": "pnpm@12.30.1"
 }

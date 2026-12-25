@@ -13,6 +13,8 @@ type Ball = {
   spots: Spot[];
 };
 
+// Every other frame of a 120 Hz screen is enough for drifting snow, and costs half the power.
+const MIN_FRAME_MS = 10;
 const COLUMN = 3;
 const GRAVITY = 1800;
 const MAX_BALLS = 12;
@@ -421,6 +423,8 @@ export function startSnow(canvas: HTMLCanvasElement) {
   };
 
   const frame = (now: number) => {
+    requestAnimationFrame(frame);
+    if (now - lastFrame < MIN_FRAME_MS) return;
     const dt = clamp((now - lastFrame) / 1000, 0.001, 1 / 30);
     lastFrame = now;
     const calm = Math.exp(-6 * dt);
@@ -431,7 +435,6 @@ export function startSnow(canvas: HTMLCanvasElement) {
     moveBalls(dt);
     settle(dt);
     draw();
-    requestAnimationFrame(frame);
   };
 
   const ballAt = (x: number, y: number) =>

@@ -11,6 +11,6 @@ export default defineConfig({
   },
   fmt: {
     indent: "tab",
-    ignorePatterns: ["dist/**", ".astro/**"],
+    ignorePatterns: ["dist/**", ".astro/**", "**/*.astro"],
   },
 });

@@ -22,10 +22,15 @@ for any other path.
 
 ## Type checking
 
-`pnpm check` runs `astro sync` and `vp check`, which type-checks the `.ts` files with TypeScript 7.
-`astro check` does not support TypeScript 7, so `.astro` files are checked by the build only.
-TypeScript 7.1 adds content mappers (`@astrojs/ts-content-mapper`), which will type-check `.astro`
-files with `tsc`.
+`pnpm check` runs `astro sync`, `vp check` for the `.ts` files, and `tsc` for the `.astro` files.
+`tsconfig.astro.json` adds the content mapper that reads them; it is separate because `vp check`
+refuses mappers.
+
+## Tests
+
+`pnpm e2e` builds the site and checks it in a browser with Playwright: the three languages and their
+Markdown copies, the theme, the snow, the link card, and the files agents look for. Run
+`pnpm exec playwright install chromium` once before.
 
 ## Environment strategy
 
@@ -40,6 +45,7 @@ pnpm build     # Static build into dist/
 pnpm preview   # Serve dist/ locally
 pnpm deploy    # Build and deploy with Void
 pnpm check     # astro sync, formatting, lint, and TypeScript checks
+pnpm e2e       # Build and test the site in a browser
 pnpm lint      # astro sync and lint
 pnpm format    # Formatting
 ```
