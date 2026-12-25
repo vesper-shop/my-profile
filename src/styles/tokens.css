@@ -25,6 +25,23 @@
   --accent: #d97757;
   --accent-blue: #6a9bcc;
   --accent-green: #788c5d;
+
+  --snow-flake: #c2ccd4;
+  --snow-crest: #c8d1d8;
+  --snow: #ffffff;
+  --snow-shade: #f8fafb;
+  --snowball-light: #ffffff;
+  --snowball: #f0f3f5;
+  --snowball-shade: #c9d2d9;
+  --petal-1: #ffb7c5;
+  --petal-2: #ffc8d5;
+  --petal-3: #ff9ebc;
+  --petal-4: #ffdde6;
+  --petal-5: #f9a8c9;
+  --leaf-1: #d97757;
+  --leaf-2: #c4583f;
+  --leaf-3: #dfa63c;
+  --leaf-4: #b98a4a;
 }
 
 :root:lang(ja) {
@@ -37,4 +54,7 @@
   --muted: #30302e;
   --muted-foreground: #b0aea5;
   --border: #30302e;
+
+  --snow-flake: #eef1f4;
+  --snow-crest: #ffffff;
 }

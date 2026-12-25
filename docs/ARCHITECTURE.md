@@ -23,7 +23,7 @@ Browser
 ```
 
 There is no client framework. The pages are rendered at build time; the browser runs only small
-scripts for the theme toggle and the hand-drawn underlines.
+scripts for the theme toggle, the hand-drawn underlines, the music button, and the snow.
 
 ## Content
 
@@ -47,6 +47,15 @@ The tagline marks the university with a `{university}` placeholder, replaced by 
 The page follows the system colour scheme. Choosing the other scheme with the toggle stores it in
 `localStorage`; choosing the system scheme again clears it, so the page follows the system again.
 An inline script in `<head>` applies the class before the first paint.
+
+## Falling Effect
+
+`EFFECT` in `src/data/profile.ts` picks `"snow"`, `"sakura"`, or `"leaves"` at build time. Nothing
+runs under `prefers-reduced-motion`.
+
+- `Snow.astro` and `snow.ts`: a canvas simulation with drifts and snowballs, settling below the footer.
+- `Falling.astro`: petals or leaves, animated in CSS.
+- `textMask.ts`: fades either layer out around text and icons.
 
 ## Generated Files
 

@@ -2,13 +2,15 @@
 import { ARTICLES } from "../data/articles";
 import { EDUCATION, WORK } from "../data/experience";
 import { FRIENDS } from "../data/friends";
-import { PROFILE } from "../data/profile";
+import { EFFECT, PROFILE } from "../data/profile";
 import { LOCALE_META, LOCALES, STRINGS, type Locale } from "../i18n";
+import Falling from "./Falling.astro";
 import Highlight from "./Highlight.astro";
 import Icon from "./Icon.astro";
 import LinkCard from "./LinkCard.astro";
 import Music from "./Music.astro";
 import Signature from "./Signature.astro";
+import Snow from "./Snow.astro";
 
 type Props = { locale: Locale };
 
@@ -226,6 +228,8 @@ const footerLink = "transition-colors hover:text-foreground";
 		</div>
 	</footer>
 </main>
+
+{EFFECT === "snow" ? <Snow /> : <Falling kind={EFFECT} />}
 
 <script>
 	const media = window.matchMedia("(prefers-color-scheme: dark)");

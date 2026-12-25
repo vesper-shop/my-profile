@@ -1,0 +1,27 @@
+{/* The snow settles here, below the footer, so it never lies behind text. */}
+<div class="h-10"></div>
+<canvas data-snow class="snow pointer-events-none absolute inset-0 -z-5 size-full" aria-hidden="true"></canvas>
+
+<style>
+	.snow {
+		animation: snow-in 1.2s ease-out both;
+	}
+
+	@keyframes snow-in {
+		from {
+			opacity: 0;
+		}
+	}
+</style>
+
+<script>
+	import { startSnow } from "./snow";
+	import { maskText } from "./textMask";
+
+	const canvas = document.querySelector<HTMLCanvasElement>("[data-snow]");
+	if (canvas === null) throw new Error("The snow canvas is missing");
+	if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+		startSnow(canvas);
+		maskText(canvas);
+	}
+</script>

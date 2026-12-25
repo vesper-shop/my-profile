@@ -16,6 +16,8 @@ theme or font stack.
 | `--accent-blue`       | `#6a9bcc` | `#6a9bcc` | Second accent (name sweep)  |
 | `--accent-green`      | `#788c5d` | `#788c5d` | Third accent (name sweep)   |
 
+`--snow-*`, `--snowball-*`, `--petal-*`, and `--leaf-*` colour the falling effect only.
+
 The brand mid gray `#b0aea5` reads at only 2.1:1 on the light background, so light-mode secondary
 text uses the warmer `#6b6a64` (5.2:1).
 

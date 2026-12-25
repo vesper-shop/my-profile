@@ -1,3 +1,5 @@
+export const EFFECT: "snow" | "sakura" | "leaves" = "snow";
+
 export const PROFILE = {
   name: "Yiming Wang",
   handle: "Pleasure1234",
