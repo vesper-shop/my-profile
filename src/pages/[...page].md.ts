@@ -1,6 +1,8 @@
 import type { APIRoute, GetStaticPaths } from "astro";
 import { ARTICLES } from "../data/articles";
 import { EDUCATION, WORK } from "../data/experience";
+import { latestMemos } from "../data/memos";
+import { latestPhotos } from "../data/photos";
 import { PROFILE } from "../data/profile";
 import { LOCALE_META, LOCALES, STRINGS, type Locale } from "../i18n";
 
@@ -10,8 +12,9 @@ export const getStaticPaths = (() =>
     props: { locale },
   }))) satisfies GetStaticPaths;
 
-export const GET: APIRoute<{ locale: Locale }> = ({ props: { locale } }) => {
+export const GET: APIRoute<{ locale: Locale }> = async ({ props: { locale } }) => {
   const t = STRINGS[locale];
+  const [photos, memos] = await Promise.all([latestPhotos(), latestMemos()]);
   const lines = [
     `# ${PROFILE.handle}`,
     "",
@@ -36,6 +39,14 @@ export const GET: APIRoute<{ locale: Locale }> = ({ props: { locale } }) => {
     `## ${t.articles.heading}`,
     "",
     ...ARTICLES[locale].map(({ title, url, date }) => `- [${title}](${url}) (${date})`),
+    "",
+    `## ${t.photos.heading}`,
+    "",
+    ...photos.map(({ title, url, date }) => `- [${title}](${url}) (${date})`),
+    "",
+    `## ${t.memos.heading}`,
+    "",
+    ...memos.map(({ text, url, date }) => `- [${date}](${url}): ${text}`),
     "",
     `## ${t.connect.heading}`,
     "",

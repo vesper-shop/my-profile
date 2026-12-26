@@ -2,12 +2,14 @@
 type Props = { family: string; content: string };
 
 const { family, content } = Astro.props;
+// Photos and memos change in the browser, so no subset can cover them: they use the system's font.
+const ownText = content.replace(/<li lang=[\s\S]*?<\/li>/g, "");
 const stylesheet = new URL("https://fonts.googleapis.com/css2");
 stylesheet.searchParams.set("family", `${family}:wght@400;600`);
 stylesheet.searchParams.set("display", "swap");
 stylesheet.searchParams.set(
 	"text",
-	[...new Set(content.match(/\P{ASCII}/gu))].sort().join(""),
+	[...new Set(ownText.match(/\P{ASCII}/gu))].sort().join(""),
 );
 ---
 

@@ -23,6 +23,14 @@ export const home = {
     heading: "文章",
   },
 
+  photos: {
+    heading: "照片",
+  },
+
+  memos: {
+    heading: "碎碎念",
+  },
+
   friends: {
     heading: "朋友们",
     exchange: "PR 添加",

@@ -1,0 +1,75 @@
+---
+import { Image } from "astro:assets";
+import { photoTiles, ROWS } from "./photoTiles";
+
+const photos = await photoTiles();
+const WIDTH = 330;
+---
+
+<div class="photos -mb-2">
+	<ul data-photos class="masonry gap-x-2" style={`--rows-per-width: ${ROWS}`}>
+		{
+			photos.map((photo) => (
+				<li lang="zh-CN" class="pb-2" style={photo.style}>
+					<a
+						href={photo.url}
+						target="_blank"
+						rel="noopener noreferrer"
+						title={photo.title}
+						class="group block h-full overflow-hidden rounded-xl bg-muted"
+					>
+						<Image
+							src={photo.image}
+							alt={photo.title}
+							width={WIDTH}
+							height={Math.round((WIDTH * photo.height) / photo.width)}
+							widths={[WIDTH * (2 / 3), WIDTH]}
+							sizes="(width >= 40rem) 162px, 30vw"
+							quality={60}
+							loading="lazy"
+							fetchpriority="low"
+							class="size-full object-cover transition-transform duration-300 group-hover:scale-105"
+						/>
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</div>
+
+<style>
+	.photos {
+		--column-width: calc((100cqw - 2 * 0.5rem) / 3);
+		container-type: inline-size;
+	}
+
+	ul {
+		grid-auto-rows: calc(var(--column-width) / var(--rows-per-width));
+	}
+
+	@media (width >= 40rem) {
+		.photos {
+			--column-width: calc((100cqw - 3 * 0.5rem) / 4);
+		}
+	}
+</style>
+
+<script>
+	import { photoTiles } from "./photoTiles";
+	import { refreshList } from "./refreshList";
+
+	const list = document.querySelector("[data-photos]");
+	if (list === null) throw new Error("The photo list is missing");
+	refreshList(list, await photoTiles(), (item, photo, isNew) => {
+		const link = item.querySelector("a");
+		const image = item.querySelector("img");
+		if (link === null || image === null) throw new Error("A photo has no link or image");
+		link.title = photo.title;
+		image.alt = photo.title;
+		if (!isNew) return;
+		image.removeAttribute("srcset");
+		image.src = photo.image;
+		image.width = photo.width;
+		image.height = photo.height;
+	});
+</script>

@@ -19,6 +19,10 @@
   body {
     @apply bg-transparent font-body text-foreground antialiased;
   }
+  li[lang] {
+    --font-cjk: Georgia;
+    @apply font-body;
+  }
 }
 
 html {
@@ -40,6 +44,24 @@ html.dark {
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+}
+
+/* A list placed by masonry.ts. */
+.masonry {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.masonry > li {
+  --rows: var(--narrow-rows);
+  grid-area: var(--narrow-area);
+}
+
+@media (width >= 40rem) {
+  .masonry > li {
+    --rows: var(--wide-rows);
+    grid-area: var(--wide-area);
+  }
 }
 
 .bg-noise {

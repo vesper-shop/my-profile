@@ -100,5 +100,13 @@ const structuredData = JSON.stringify({
 		</div>
 
 		<Fragment set:html={content} />
+
+		<div
+			class="pointer-events-none fixed inset-x-0 top-0 h-14 [@media(prefers-reduced-transparency:reduce)]:hidden"
+		>
+			<div class="absolute inset-0 mask-b-from-40% backdrop-blur-[2px]"></div>
+			<div class="absolute inset-0 bg-linear-to-b from-background/70 to-transparent mask-b-from-10% mask-b-to-75% backdrop-blur-sm">
+			</div>
+		</div>
 	</body>
 </html>

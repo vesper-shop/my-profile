@@ -1,0 +1,43 @@
+---
+import { memoCards } from "./memoCards";
+
+const memos = await memoCards();
+---
+
+<ul data-memos class="masonry -mb-3 auto-rows-[1lh] gap-x-3 text-sm leading-relaxed">
+	{
+		memos.map((memo) => (
+			<li lang="zh-CN" class="pb-3" style={memo.style}>
+				<a
+					href={memo.url}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="flex h-full flex-col justify-between rounded-2xl border border-border px-4 py-3.5 transition-colors hover:bg-muted/50"
+				>
+					<span data-memo-text class="line-clamp-[calc(var(--rows)-3)]">{memo.text}</span>
+					<span class="flex justify-between gap-3 text-xs text-muted-foreground">
+						<span data-memo-tags class="truncate">{memo.tags.map((tag) => `#${tag}`).join(" ")}</span>
+						<span data-memo-date class="shrink-0 tabular-nums">{memo.date}</span>
+					</span>
+				</a>
+			</li>
+		))
+	}
+</ul>
+
+<script>
+	import { memoCards } from "./memoCards";
+	import { refreshList } from "./refreshList";
+
+	const list = document.querySelector("[data-memos]");
+	if (list === null) throw new Error("The memo list is missing");
+	refreshList(list, await memoCards(), (item, memo) => {
+		const text = item.querySelector("[data-memo-text]");
+		const tags = item.querySelector("[data-memo-tags]");
+		const date = item.querySelector("[data-memo-date]");
+		if (!text || !tags || !date) throw new Error("A memo card is incomplete");
+		text.textContent = memo.text;
+		tags.textContent = memo.tags.map((tag) => `#${tag}`).join(" ");
+		date.textContent = memo.date;
+	});
+</script>

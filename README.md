@@ -6,8 +6,8 @@
 
 ## Features
 
-- **One page** — who I am, work, education, latest articles, friends, and contacts, in English,
-  中文 and 日本語
+- **One page** — who I am, work, education, latest articles, photos and memos, friends, and
+  contacts, in English, 中文 and 日本語
 - **Quiet controls** — language, theme, and sponsorship as small icons in the footer, and
   headphones on the avatar for background music
 

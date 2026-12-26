@@ -45,7 +45,7 @@
 
 ## Summary
 
-Yiming Wang is a computer science student at the University of Nottingham and an early-career full-stack developer focused on web development, AI tooling, and open source contribution. He has hands-on experience across React, Next.js, TypeScript, Node.js, Python, databases, and Cloudflare-oriented deployment workflows. His personal site is a single page with an introduction, work and education, the five newest blog articles, friends, and contact links in English, Chinese, and Japanese; the social policy and personal story are published as articles on blog.kawa.ee.
+Yiming Wang is a computer science student at the University of Nottingham and an early-career full-stack developer focused on web development, AI tooling, and open source contribution. He has hands-on experience across React, Next.js, TypeScript, Node.js, Python, databases, and Cloudflare-oriented deployment workflows. His personal site is a single page with an introduction, work and education, the newest articles, photos, and memos, friends, and contact links in English, Chinese, and Japanese; the social policy and personal story are published as articles on blog.kawa.ee.
 
 ## Background
 

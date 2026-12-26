@@ -8,7 +8,9 @@ import Falling from "./Falling.astro";
 import Highlight from "./Highlight.astro";
 import Icon from "./Icon.astro";
 import LinkCard from "./LinkCard.astro";
+import Memos from "./Memos.astro";
 import Music from "./Music.astro";
+import Photos from "./Photos.astro";
 import Signature from "./Signature.astro";
 import Snow from "./Snow.astro";
 
@@ -143,6 +145,16 @@ const footerLink = "transition-colors hover:text-foreground";
 	</section>
 
 	<section class="blur-fade mt-10" style="--delay: 0.24s">
+		<h2 class="mb-4 font-heading text-lg font-semibold">{t.photos.heading}</h2>
+		<Photos />
+	</section>
+
+	<section class="blur-fade mt-10" style="--delay: 0.28s">
+		<h2 class="mb-4 font-heading text-lg font-semibold">{t.memos.heading}</h2>
+		<Memos />
+	</section>
+
+	<section class="blur-fade mt-10" style="--delay: 0.32s">
 		<div class="flex flex-wrap items-center justify-between gap-4">
 			<h2 class="font-heading text-lg font-semibold">{t.friends.heading}</h2>
 			<ul class="flex -space-x-2" aria-label={t.friends.heading}>
@@ -176,7 +188,7 @@ const footerLink = "transition-colors hover:text-foreground";
 
 	<footer
 		class="blur-fade mt-14 mb-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs text-muted-foreground/70"
-		style="--delay: 0.32s"
+		style="--delay: 0.36s"
 	>
 		<nav class="-ml-1.5 flex items-center text-muted-foreground" aria-label={t.connect.heading}>
 			{
@@ -229,7 +241,8 @@ const footerLink = "transition-colors hover:text-foreground";
 	</footer>
 </main>
 
-{EFFECT === "snow" ? <Snow /> : <Falling kind={EFFECT} />}
+{EFFECT === "snow" && <Snow />}
+{(EFFECT === "sakura" || EFFECT === "leaves") && <Falling kind={EFFECT} />}
 
 <script>
 	const media = window.matchMedia("(prefers-color-scheme: dark)");

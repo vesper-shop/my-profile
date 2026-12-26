@@ -10,7 +10,7 @@ This repository is one Astro site that builds to static files.
 | `src/layouts/`    | The document shell and head metadata                               |
 | `src/components/` | The home page and its parts (icons, underline, signature, music)   |
 | `src/i18n/`       | English, Chinese, and Japanese strings                             |
-| `src/data/`       | Profile and friend links                                           |
+| `src/data/`       | Profile and friend links; the blog, moment, and memos readers      |
 | `src/styles/`     | Tokens and global CSS                                              |
 | `public/`         | Sitemap, robots, LLM profile files, and images, copied as they are |
 | `docs/`           | Maintainer documents                                               |
@@ -23,17 +23,25 @@ Browser
 ```
 
 There is no client framework. The pages are rendered at build time; the browser runs only small
-scripts for the theme toggle, the hand-drawn underlines, the music button, and the snow.
+scripts for the theme toggle, the hand-drawn underlines, the music button, and the newest
+photos and memos.
 
 ## Content
 
 - Work and education entries live in `src/data/experience.ts`; their names and roles are translated
   in `src/i18n/`.
-- The Articles section lists the five newest posts on blog.kawa.ee. During `astro build`,
-  `src/data/articles.ts` reads one feed per page language: `/rss.xml` (Chinese), `/rss.xml?lang=en`
-  and `/rss.xml?lang=ja`. The blog sends no CORS headers, so the browser cannot read them. Each item
-  links with `?lang=`, which makes the blog open the article in that language. The list changes only
-  when the site is rebuilt, and the build fails if a feed cannot be read or is in the wrong language.
+- Articles lists the five newest posts on blog.kawa.ee, read from one feed per page language. Each
+  item links with `?lang=`, which makes the blog open the article in that language. The blog sends no
+  CORS headers, so the list changes only when the site is rebuilt.
+- Photos shows the newest photos on moment.kawa.ee, from its public API: landscape and portrait in
+  turns, and ten to fifteen of them, whichever number needs the least cropping. Memos shows the six
+  newest public memos on memos.kawa.ee as cards, from its public API. Each entry links to its own page.
+  `masonry.ts` places both lists so that their columns are uneven inside and end level.
+  `astro build` writes both into the page and its Markdown copy, with the photos resized to WebP; the
+  browser then reads them again, and `refreshList.ts` adds what is new without a rebuild.
+
+The build fails if a source cannot be read, is empty, or is in the wrong language. If a source does
+not answer the browser, its list from the build stays.
 
 ## Languages
 
@@ -50,8 +58,8 @@ An inline script in `<head>` applies the class before the first paint.
 
 ## Falling Effect
 
-`EFFECT` in `src/data/profile.ts` picks `"snow"`, `"sakura"`, or `"leaves"` at build time. Nothing
-runs under `prefers-reduced-motion`.
+`EFFECT` in `src/data/profile.ts` picks `"snow"`, `"sakura"`, `"leaves"`, or `"none"` (off) at build
+time. Nothing runs under `prefers-reduced-motion`.
 
 - `Snow.astro` and `snow.ts`: a canvas simulation with drifts and snowballs, settling below the footer.
 - `Falling.astro`: petals or leaves, animated in CSS.

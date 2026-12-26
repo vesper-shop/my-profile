@@ -25,6 +25,7 @@ text uses the warmer `#6b6a64` (5.2:1).
 
 - Body: Lora, then Georgia. The Latin fonts are self-hosted through Fontsource; `/zh/` and `/ja/` also load
   Noto Serif from Google Fonts without blocking the first paint, cut to the characters the page uses.
+  Photo titles and memos change without a build, so they use the system's Chinese font.
 - Headings and labels: Poppins, then Arial (`font-heading`).
 - Chinese and Japanese: Noto Serif SC and Noto Serif JP, chosen by the page language.
 - The signature: Dancing Script.
@@ -41,7 +42,8 @@ Components consume semantic utilities such as `bg-muted`, `text-muted-foreground
 ## Principles
 
 1. Use the semantic tokens; no feature-local palette.
-2. Prefer borders and surface contrast over decorative shadows.
+2. Prefer borders and surface contrast over decorative shadows. The one frosted surface is the top
+   edge of the window, where the page fades out as it scrolls under it.
 3. Keep controls quiet: the language, theme, and sponsor icons sit in the footer after the links.
    Headphones on the avatar play a random calm Minecraft track from
    `img.yiming1234.cn/minecraft/music/game/`; they turn the accent colour while playing, pause on the

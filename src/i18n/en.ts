@@ -29,6 +29,14 @@ export const home = {
     heading: "Articles",
   },
 
+  photos: {
+    heading: "Photos",
+  },
+
+  memos: {
+    heading: "Memos",
+  },
+
   friends: {
     heading: "Friends",
     exchange: "Add via PR",

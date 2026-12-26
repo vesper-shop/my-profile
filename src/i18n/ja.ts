@@ -23,6 +23,14 @@ export const home = {
     heading: "記事",
   },
 
+  photos: {
+    heading: "写真",
+  },
+
+  memos: {
+    heading: "つぶやき",
+  },
+
   friends: {
     heading: "友達",
     exchange: "PR で追加",

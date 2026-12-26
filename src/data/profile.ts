@@ -1,4 +1,4 @@
-export const EFFECT: "snow" | "sakura" | "leaves" = "snow";
+export const EFFECT: "none" | "snow" | "sakura" | "leaves" = "none";
 
 export const PROFILE = {
   name: "Yiming Wang",

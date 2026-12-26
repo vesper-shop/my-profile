@@ -29,8 +29,8 @@ refuses mappers.
 ## Tests
 
 `pnpm e2e` builds the site and checks it in a browser with Playwright: the three languages and their
-Markdown copies, the theme, the snow, the link card, and the files agents look for. Run
-`pnpm exec playwright install chromium` once before.
+Markdown copies, the photos and memos, the theme, the falling effect when it is on, the link card,
+and the files agents look for. Run `pnpm exec playwright install chromium` once before.
 
 ## Environment strategy
 
