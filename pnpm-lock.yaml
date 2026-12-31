@@ -190,17 +190,17 @@ importers:
   .:
     dependencies:
       '@fontsource-variable/lora':
-        specifier: 6.0.0
-        version: 6.0.0
+        specifier: 6.0.1
+        version: 6.0.1
       '@fontsource/dancing-script':
-        specifier: 6.0.0
-        version: 6.0.0
+        specifier: 6.0.1
+        version: 6.0.1
       '@fontsource/poppins':
         specifier: 6.0.0
         version: 6.0.0
       astro:
-        specifier: 7.5.3
-        version: 7.5.3(@types/node@26.6.12)(aws4fetch@1.0.20)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.1)
+        specifier: 7.5.4
+        version: 7.5.4(@types/node@26.6.12)(aws4fetch@1.0.20)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.1)
       rough-notation:
         specifier: 0.5.1
         version: 0.5.1
@@ -224,8 +224,8 @@ importers:
         specifier: 1.12.0
         version: 1.12.0(@astrojs/compiler-rs@0.6.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.1)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.1)
       void:
-        specifier: 1.20.1
-        version: 1.20.1(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.1))(arktype@3.0.11)(hono@5.0.5)(kysely@0.29.10)(valibot@1.6.0(typescript@7.1.2))(vitest@5.1.2)(workerd@1.20261217.1)(zod@4.6.7)
+        specifier: 1.21.1
+        version: 1.21.1(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.1))(arktype@3.0.11)(hono@5.0.5)(kysely@0.29.10)(valibot@1.6.0(typescript@7.1.2))(vitest@5.1.2)(workerd@1.20261217.1)(zod@4.6.7)
 
 packages:
 
@@ -314,8 +314,8 @@ packages:
     resolution: {integrity: sha512-jMrUEpFDarDO1KWPvVc9eSa8DSfwBlwEOHwX+8zvZQpiqXRGDxFnOXHsYqV6DP7w+0qIgTr98gS1GdQlm8ypWg==}
     engines: {node: '>=22.23.4'}
 
-  '@astrojs/runtime@0.1.5':
-    resolution: {integrity: sha512-2smueWkFk4XpGB7z9a5k5BIExf4U+1bB8fivFC2tHApTsgUeVMFNS4V90AdJJjhTdYMPPApyEnMMT786hejfrg==}
+  '@astrojs/runtime@0.1.6':
+    resolution: {integrity: sha512-2dSMqpnu3/M7bNoPtl+JsZFmPduGdjD15FGOJ7q3P/biFbTWQdhyri1UjZtsyYr/uICptB4Cwzgrwbgd6SRkDg==}
 
   '@astrojs/telemetry@3.4.2':
     resolution: {integrity: sha512-2JOMRUxJrBSfiVDfeKLv1wBmvSIx1Y6u2YEO8awZ9qSq3u/rNAiUyFdOYi8dHv91kHrmYEQX7pRDw0J4xyj3UA==}
@@ -324,8 +324,8 @@ packages:
   '@astrojs/ts-content-mapper@0.2.1':
     resolution: {integrity: sha512-RivmaL3S0R1I39rmCOiFJW/K511XXlDJMXyOrMeL/DPJpictXsT+F7qmRqSCYPghAj5sel65uqqR2vmmrkGrzQ==}
 
-  '@astrojs/vite-plugin-astro@0.1.8':
-    resolution: {integrity: sha512-0Vv7mdFsYnW8ubPxa+5Qbp/QBrG1q1T10ZoVyT/O2RM+3ZgQLvMKljWyx3EMrO6yQTY3smIMVjnkN0ff10PB0w==}
+  '@astrojs/vite-plugin-astro@0.1.9':
+    resolution: {integrity: sha512-X3OPR5eJ4wrJYO7DmCMGBBd8BwpDJdgle25q+meh0dRl7R+UDvmasF3AWLNDZVHggFYfscOTyEm14nSF+cGzgg==}
     peerDependencies:
       vite: ^8.3.3
 
@@ -1072,11 +1072,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource-variable/lora@6.0.0':
-    resolution: {integrity: sha512-I+n24KBp5BMWguNv6BbOi7TFnEvKlZ8ofylPQA2QDyGAFGMOufSYWgIuJVTiXoiuXQlJSkM1/5wF18cBblGwSQ==}
+  '@fontsource-variable/lora@6.0.1':
+    resolution: {integrity: sha512-1fPtwynkNqGzY6aM5zlGQxA+akDED07+AdyQw49XWrSuk9Zt13AcLop6Y1PovZaygMz8p69xfboiveoglqFsvQ==}
 
-  '@fontsource/dancing-script@6.0.0':
-    resolution: {integrity: sha512-FFKoxr7F3opEDsgxKnQrm/Dcw3xjRDj0ACICZcadr/H1aeZka/NQDiULI6JFh09vyj8sLULVts5r12VvSXB8Aw==}
+  '@fontsource/dancing-script@6.0.1':
+    resolution: {integrity: sha512-RgfNQfGXlg59ujHe0qSFocNPswssqlQLkSre4ZHzfwoGmRzNeMz49PuVvk0pNEnET5rau3F6QuKOOSI2k3G99A==}
 
   '@fontsource/poppins@6.0.0':
     resolution: {integrity: sha512-H1aENz9cCd0b5L5S/wFGo7/kyFzX0JpJ4jwjw3xpVstzbIKjnpgZ4oRmVx0ALn57+0OvrHq+0zf4e14ZiCO9TA==}
@@ -2319,20 +2319,20 @@ packages:
   '@vitest/utils@5.1.2':
     resolution: {integrity: sha512-SledZ6XVTrtJlEs3ecDbuFWddjmc4QFCs1biOOaLjZGn6EHRwZuTJxgRN8KjHEb6a79XRIEdH9BtbFFXVelQKQ==}
 
-  '@void/deploy-cloudflare@1.20.1':
-    resolution: {integrity: sha512-mVzFkU+JMEPHI2G8oKTTmwku1DXL3EGEROwV+R+fMfFQRl4WBAniXw5YGF7/6X9QOS/x7gccxEd/LiTwPS9K1A==}
+  '@void/deploy-cloudflare@1.21.1':
+    resolution: {integrity: sha512-6vNqDXy+qEY9mkzRDGgqrdbDcIut2vSVtHCMBZFbJecFwJ7A9ulGCAcBmcQ2cx3kXxOVdtPDb2ds3GnWRNX+nw==}
 
-  '@void/deploy-core@1.20.1':
-    resolution: {integrity: sha512-5QPWn7PwAETE7TZ67bZ/QhhqpZl19nJtEw531ggY4iP0hIwECuSksHPaWXxO/0xwvQNob9aXdcMo27NGfISjWQ==}
+  '@void/deploy-core@1.21.1':
+    resolution: {integrity: sha512-sFCtNfw2lOX1GesdLeznp6owi6xUXQK9hLTLAJFMeZjXGJmvsQr7fZec4egoQpMIBiiRAaraf/2YHtuwOJ8q9g==}
 
-  '@void/edge@1.20.1':
-    resolution: {integrity: sha512-hAe3SWzhSD8WvRhRDhoqO1EZ1PkvQ6ElKVwdy/KjdWGERxzfz1UCgtFTQ9Trvtj41h8ClCEz73j/rIy9S8s7uQ==}
+  '@void/edge@1.21.1':
+    resolution: {integrity: sha512-VfZG+40gwyOVg9EapCT8c2VEkNV+HQ5r6wtnnLwkpwrcAXHe2Kml6198/E2XJqNj67kxslVuN0kk2xBLKmmvyQ==}
 
-  '@void/isr@1.20.1':
-    resolution: {integrity: sha512-e7QuUcfYFMIkFGK08TQgJ+I9dt3/xkXXy/0poz/kOHJETsZYDmEWWBT6Boi/BSchhQqtKDYMIa5ClhkfedoWKw==}
+  '@void/isr@1.21.1':
+    resolution: {integrity: sha512-lS2biKm8TeOm7TosikWNSSM73ngTA44emImbs3stt/NQORN9X1mFSeXBgRg3iAYKxQEqtdO3pCIMcCszhe8SXQ==}
 
-  '@void/platform@1.20.1':
-    resolution: {integrity: sha512-K1HqVXe+JOfzhKhH+VY4mbOYDqyolk1HeWHI7KMIXr0TtPDwwDbErxFndnYIzjT9utqDh7qYlH4V30U1e7PGbg==}
+  '@void/platform@1.21.1':
+    resolution: {integrity: sha512-deuHoDei2ArPSVXnWxX92rGPhzSiBzvjD3/fRH8mzYnlAeH2tMcbLsqOo4IB9hird5gdcrFGACpWDGHe1OyPnQ==}
 
   '@voidzero-dev/vite-plus-core@8.4.5000':
     resolution: {integrity: sha512-5kN7qyccFYGqSuC8mgjMw6laB071PtCHRegdIH4VEEqtJKBW08m/tKXD2e1e5AsUuXT9JTvIsmvt6zJDyVNMdA==}
@@ -2520,8 +2520,8 @@ packages:
     resolution: {integrity: sha512-Izi8RQcffqCeNVgFigKli1ssklIbpHnCYc6AknXGYoB6grJqyeby7jv12JUQgmTAnIDnbck1uxksT4dzN3PWBA==}
     engines: {node: '>=12'}
 
-  astro@7.5.3:
-    resolution: {integrity: sha512-R1V4+xE3ktJz8q1Tq8237oboYMC28Fh38t0pUx/A7NycT7e+GiAqh77aKHD2NzmG89UqgXYXbAz/cN0JSsraaA==}
+  astro@7.5.4:
+    resolution: {integrity: sha512-q+je61ewsDfRQDfDWuK2SUetcvRPvmu93o8w89wuk7NePVxePsj9bthwViUsTmeLIdJ3rtBiPu8sAPdx/fGdaw==}
     engines: {node: '>=22.23.4', npm: '>=9.6.5', pnpm: '>=7.1.0'}
     hasBin: true
     peerDependencies:
@@ -3848,8 +3848,8 @@ packages:
       jsdom:
         optional: true
 
-  void@1.20.1:
-    resolution: {integrity: sha512-/hh0CUrQaK3zRLW+yeeeYb9HqotADdbIFe+/dbs61CbYvS2kQU3sSJqHNgK8cr8dmuIi7aRqcykO3sf7mouU6w==}
+  void@1.21.1:
+    resolution: {integrity: sha512-hlVCB6OMaK91zcDZonAWMUTPxPEU/p+6nptjQpADU9HsdIH3NgGBjDBD7eMz3iiBrJAIHGqgVIfB/wnniG1RRg==}
     engines: {node: ^24.22.0 || >=26.12.0}
     hasBin: true
     peerDependencies:
@@ -4028,7 +4028,7 @@ snapshots:
     dependencies:
       prismjs: 1.30.0
 
-  '@astrojs/runtime@0.1.5':
+  '@astrojs/runtime@0.1.6':
     dependencies:
       '@oslojs/encoding': 1.1.0
       clsx: 2.1.1
@@ -4045,11 +4045,11 @@ snapshots:
       '@astrojs/astro2tsx': 0.1.6
       vscode-jsonrpc: 10.0.2
 
-  '@astrojs/vite-plugin-astro@0.1.8(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.1))':
+  '@astrojs/vite-plugin-astro@0.1.9(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.1))':
     dependencies:
       '@astrojs/compiler-rs': 0.6.0
       '@astrojs/internal-helpers': 0.14.1
-      '@astrojs/runtime': 0.1.5
+      '@astrojs/runtime': 0.1.6
       common-ancestor-path: 2.0.0
       devalue: 6.0.4
       magic-string: 1.5.3
@@ -4553,9 +4553,9 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@fontsource-variable/lora@6.0.0': {}
+  '@fontsource-variable/lora@6.0.1': {}
 
-  '@fontsource/dancing-script@6.0.0': {}
+  '@fontsource/dancing-script@6.0.1': {}
 
   '@fontsource/poppins@6.0.0': {}
 
@@ -5400,25 +5400,25 @@ snapshots:
       convert-source-map: 2.0.0
       tinyrainbow: 3.2.1
 
-  '@void/deploy-cloudflare@1.20.1':
+  '@void/deploy-cloudflare@1.21.1':
     dependencies:
-      '@void/deploy-core': 1.20.1
+      '@void/deploy-core': 1.21.1
       jsonc-parser: 3.3.1
 
-  '@void/deploy-core@1.20.1': {}
+  '@void/deploy-core@1.21.1': {}
 
-  '@void/edge@1.20.1':
+  '@void/edge@1.21.1':
     dependencies:
-      '@void/deploy-core': 1.20.1
+      '@void/deploy-core': 1.21.1
 
-  '@void/isr@1.20.1':
+  '@void/isr@1.21.1':
     dependencies:
       '@cloudflare/workers-types': 5.20261217.1
-      '@void/edge': 1.20.1
+      '@void/edge': 1.21.1
 
-  '@void/platform@1.20.1':
+  '@void/platform@1.21.1':
     dependencies:
-      '@void/deploy-core': 1.20.1
+      '@void/deploy-core': 1.21.1
       pathslash: 0.1.0
 
   '@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.1)':
@@ -5521,14 +5521,14 @@ snapshots:
 
   assertion-error@2.0.1: {}
 
-  astro@7.5.3(@types/node@26.6.12)(aws4fetch@1.0.20)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.1):
+  astro@7.5.4(@types/node@26.6.12)(aws4fetch@1.0.20)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.1):
     dependencies:
       '@astrojs/compiler-rs': 0.6.0
       '@astrojs/internal-helpers': 0.14.1
       '@astrojs/markdown-satteri': 0.5.1
-      '@astrojs/runtime': 0.1.5
+      '@astrojs/runtime': 0.1.6
       '@astrojs/telemetry': 3.4.2
-      '@astrojs/vite-plugin-astro': 0.1.8(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.1))
+      '@astrojs/vite-plugin-astro': 0.1.9(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.1))
       '@capsizecss/unpack': 4.0.1
       '@clack/prompts': 1.9.0
       '@oslojs/encoding': 1.1.0
@@ -6854,7 +6854,7 @@ snapshots:
     transitivePeerDependencies:
       - msw
 
-  void@1.20.1(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.1))(arktype@3.0.11)(hono@5.0.5)(kysely@0.29.10)(valibot@1.6.0(typescript@7.1.2))(vitest@5.1.2)(workerd@1.20261217.1)(zod@4.6.7):
+  void@1.21.1(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(typescript@7.1.2)(yaml@2.9.1))(arktype@3.0.11)(hono@5.0.5)(kysely@0.29.10)(valibot@1.6.0(typescript@7.1.2))(vitest@5.1.2)(workerd@1.20261217.1)(zod@4.6.7):
     dependencies:
       '@cloudflare/build-output-utils': 1.0.5
       '@cloudflare/config': 1.3.1
@@ -6868,11 +6868,11 @@ snapshots:
       '@hono/bun': 1.0.3(hono@5.0.5)
       '@hono/deno': 1.0.6(hono@5.0.5)
       '@napi-rs/keyring': 2.1.3
-      '@void/deploy-cloudflare': 1.20.1
-      '@void/deploy-core': 1.20.1
-      '@void/edge': 1.20.1
-      '@void/isr': 1.20.1
-      '@void/platform': 1.20.1
+      '@void/deploy-cloudflare': 1.21.1
+      '@void/deploy-core': 1.21.1
+      '@void/edge': 1.21.1
+      '@void/isr': 1.21.1
+      '@void/platform': 1.21.1
       better-auth: 1.7.32(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@cloudflare/workers-types@5.20261217.1)(better-sqlite3@13.2.0)(kysely@0.29.10)(mysql2@3.27.0(@types/node@26.6.12))(pg@8.23.1))(mysql2@3.27.0(@types/node@26.6.12))(pg@8.23.1)(vitest@5.1.2)
       better-sqlite3: 13.2.0
       blake3-jit: 1.1.1
