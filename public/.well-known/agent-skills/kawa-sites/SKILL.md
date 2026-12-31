@@ -12,8 +12,8 @@ public and needs no credential.
 - Short notes: `https://memos.kawa.ee/llms.txt`
 - Photos: `https://moment.kawa.ee/llms.txt`
 - Design system: `https://design.kawa.ee/index.md`
-- React UIs: `https://ui.kawa.ee/index.md`
-- Vesper, the original character: `https://sticker.kawa.ee/index.md`
+- Components: `https://design.kawa.ee/components/index.md`
+- Vesper, the original character: `https://design.kawa.ee/stickers/index.md`
 - Vesper, the journal app named after her: `https://noted-this.date/llms.txt`
 
 Fetch only the lists the question needs, then the linked pages. APIs are listed in
